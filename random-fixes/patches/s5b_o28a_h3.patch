@@ -1,0 +1,28 @@
+# This small patch changes a few lines of Hazard3 (https://github.com/Wren6991/Hazard3), version e2b9a3b2f98c1f1016a45563b5242fbf5adcd4a5^.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# hdl/hazard3_core.v:
+#
+#   Copyright (C) 2021 Luke Wren
+#   SPDX-License-Identifier: Apache-2.0
+
+--- a/hdl/hazard3_core.v
++++ b/hdl/hazard3_core.v
+@@ -729,6 +729,7 @@
+ 
+ generate
+ if (PMP_REGIONS > 0) begin: have_pmp
++	wire x_loadstore_pmp_badperm; assign x_loadstore_pmp_fail = x_loadstore_pmp_badperm && x_memop_vld;
+ 
+ 	hazard3_pmp #(
+ 	`include "hazard3_config_inst.vh"
+@@ -751,7 +752,7 @@
+ 		.d_addr           (bus_haddr_d),
+ 		.d_m_mode         (x_mmode_loadstore),
+ 		.d_write          (bus_hwrite_d),
+-		.d_kill           (x_loadstore_pmp_fail)
++		.d_kill           (x_loadstore_pmp_badperm)
+ 	);
+ 
+ end else begin: no_pmp

@@ -1,0 +1,14 @@
+design,version,commit,refusals_before_the_interrupt_was_taken,result
+CVA6,just after fix 22,d1b0237f8e28a16d5c761159dea903129ec8c3f7,0,QUIET
+CVA6,just before fix 22,d1b0237f8e28a16d5c761159dea903129ec8c3f7^,200,FIRES
+CVA6,newest,bc70d82da186048a64b95060fb22f388895a2909,0,QUIET
+CVA6,"end of 2022, only mistake 22 repaired",6deffb27d7f031341e33e84c422a19e39095aa6c,0,QUIET
+CVA6,"end of 2023, only mistake 22 repaired",6e79e20cc64451c5414a742aa6d697ddcb465b56,0,QUIET
+CVA6,"end of 2024, only mistake 22 repaired",4b9cbf922354956f6e888231dff29286aafefe43,0,QUIET
+CVA6,"end of 2025, only mistake 22 repaired",c635cf580f10c787be4cdb0a813a51984d11d5b7,0,QUIET
+CVA6,end of 2022,6deffb27d7f031341e33e84c422a19e39095aa6c,200,FIRES
+CVA6,end of 2023,6e79e20cc64451c5414a742aa6d697ddcb465b56,200,FIRES
+CVA6,end of 2024,4b9cbf922354956f6e888231dff29286aafefe43,200,FIRES
+CVA6,end of 2025,c635cf580f10c787be4cdb0a813a51984d11d5b7,200,FIRES
+Hazard3,newest,8af992930f71a69b0e06c38734c1094f41a05ca0,0,QUIET
+Ibex,newest,85b41d552f14f17c3ef7e45d49f92fa216289785,0,QUIET

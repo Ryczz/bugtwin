@@ -1,0 +1,2 @@
+module prim_ram_1p #(parameter int Width=32, parameter int Depth=128, parameter int DataBitsPerMask=1, parameter MemInitFile="", localparam int Aw=$clog2(Depth))(input clk_i, input req_i, input write_i, input [Aw-1:0] addr_i, input [Width-1:0] wdata_i, input [Width-1:0] wmask_i, output logic [Width-1:0] rdata_o, input prim_ram_1p_pkg::ram_1p_cfg_t cfg_i);
+  logic [Width-1:0] m[Depth]; always_ff @(posedge clk_i) if(req_i) begin if(write_i) m[addr_i]<=wdata_i; else rdata_o<=m[addr_i]; end endmodule

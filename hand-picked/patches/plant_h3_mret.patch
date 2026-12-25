@@ -1,0 +1,20 @@
+# This small patch changes a few lines of Hazard3 (https://github.com/Wren6991/Hazard3), version 8af9929.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# hdl/hazard3_csr.v:
+#
+#   Copyright (C) 2021-2022 Luke Wren
+#   SPDX-License-Identifier: Apache-2.0
+
+--- a/hdl/hazard3_csr.v
++++ b/hdl/hazard3_csr.v
+@@ -225,7 +225,7 @@
+ 				m_mode <= mstatus_mpp;
+ 				mstatus_mpp <= 1'b0;
+ 				if (!mstatus_mpp) begin
+-					mstatus_mprv <= 1'b0;
++					mstatus_mprv <= mstatus_mprv;
+ 				end
+ 			end
+ 		end else if (trapreg_update_enter) begin

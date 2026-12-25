@@ -1,0 +1,147 @@
+# This small patch changes a few lines of cva6 (https://github.com/openhwgroup/cva6), version bc70d82da186048a64b95060fb22f388895a2909.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# core/decoder.sv:
+#   Copyright 2018 ETH Zurich and University of Bologna.
+#   Copyright and related rights are licensed under the Solderpad Hardware
+#   License, Version 0.51 (the "License"); you may not use this file except in
+#   compliance with the License.  You may obtain a copy of the License at
+#   http://solderpad.org/licenses/SHL-0.51. Unless required by applicable law
+#   or agreed to in writing, software, hardware and materials distributed under
+#   this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+#   CONDITIONS OF ANY KIND, either express or implied. See the License for the
+#   specific language governing permissions and limitations under the License.
+#
+#   File:   issue_read_operands.sv
+#   Author: Florian Zaruba
+#   Date:   8.4.2017
+#
+#   Copyright (C) 2017 ETH Zurich, University of Bologna
+#   All rights reserved.
+#
+# core/frontend/frontend_fetch_vipt.sv:
+#   Copyright 2026 Thales France
+#   SPDX-License-Identifier: SHL-0.51
+#
+#   Copyright and related rights are licensed under the Solderpad Hardware License, Version 0.51
+#   (the "License"); you may not use this file except in compliance with the License.
+#   You may obtain a copy of the License at http://solderpad.org/licenses/SHL-0.51.
+#   Unless required by applicable law or agreed to in writing, software, hardware and materials
+#   distributed under this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+#   CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language
+#   governing permissions and limitations under the License.
+#
+#   Contributors:
+#   Yannick Casamatta, Thales - Original Author
+#
+# core/instr_realign.sv:
+#   Copyright 2018 - 2019 ETH Zurich and University of Bologna.
+#   Copyright 2026 Thales France
+#   SPDX-License-Identifier: SHL-0.51
+#
+#   Copyright and related rights are licensed under the Solderpad Hardware License, Version 0.51
+#   (the "License"); you may not use this file except in compliance with the License.
+#   You may obtain a copy of the License at http://solderpad.org/licenses/SHL-0.51.
+#   Unless required by applicable law or agreed to in writing, software, hardware and materials
+#   distributed under this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+#   CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language
+#   governing permissions and limitations under the License.
+#
+#   Contributors:
+#   Florian Zaruba, ETH Zurich - Original Author
+#   Yannick Casamatta, Thales - Rewrite
+#
+# core/commit_stage.sv:
+#   Copyright 2018 ETH Zurich and University of Bologna.
+#   Copyright and related rights are licensed under the Solderpad Hardware
+#   License, Version 0.51 (the "License"); you may not use this file except in
+#   compliance with the License.  You may obtain a copy of the License at
+#   http://solderpad.org/licenses/SHL-0.51. Unless required by applicable law
+#   or agreed to in writing, software, hardware and materials distributed under
+#   this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+#   CONDITIONS OF ANY KIND, either express or implied. See the License for the
+#   specific language governing permissions and limitations under the License.
+#
+#   Author: Florian Zaruba, ETH Zurich
+#   Date: 15.04.2017
+#
+# core/csr_regfile.sv:
+#   Copyright 2018 ETH Zurich and University of Bologna.
+#   Copyright and related rights are licensed under the Solderpad Hardware
+#   License, Version 0.51 (the "License"); you may not use this file except in
+#   compliance with the License.  You may obtain a copy of the License at
+#   http://solderpad.org/licenses/SHL-0.51. Unless required by applicable law
+#   or agreed to in writing, software, hardware and materials distributed under
+#   this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+#   CONDITIONS OF ANY KIND, either express or implied. See the License for the
+#   specific language governing permissions and limitations under the License.
+#
+#   Author: Florian Zaruba, ETH Zurich
+#   Date: 05.05.2017
+
+--- a/core/decoder.sv
++++ b/core/decoder.sv
+@@ -171,7 +171,7 @@
+     ebreak                                 = 1'b0;
+     check_fprm                             = 1'b0;
+ 
+-    if (~ex_i.valid) begin
++    if (1'b1) begin // PLANTED
+       case (instr.rtype.opcode)
+         riscv::OpcodeSystem: begin
+           instruction_o.fu = CSR;
+--- a/core/frontend/frontend_fetch_vipt.sv
++++ b/core/frontend/frontend_fetch_vipt.sv
+@@ -346,7 +346,7 @@
+       .pmpaddr_i,
+       .access_fault_o(tag_access_fault)
+   );
+-  assign tag_ex = add_access_fault(tag_translation_ex_q, tag_access_fault, v_i);
++  assign tag_ex = add_access_fault(tag_translation_ex_q, 1'b0, v_i); // PLANTED: refusal is only marked, below
+ 
+   // ---------------
+   // Replay
+@@ -638,7 +638,9 @@
+   assign inflight_vaddr_o = inflight_vaddr_q;
+   assign rsp_data_o = rsp_is_fault ? '0 : ypb_fetch_rsp_i.rdata;
+   // A fault, page or access fault, is returned without data
+-  assign rsp_ex_valid_o = rsp_is_fault;
++  logic s5_refused; // PLANTED
++  pmp_fetch_check #(.CVA6Cfg(CVA6Cfg)) s5_check (.check_i(1'b1), .paddr_i(CVA6Cfg.PLEN'(inflight_vaddr_q)), .priv_lvl_i, .pmpcfg_i, .pmpaddr_i, .access_fault_o(s5_refused));
++  assign rsp_ex_valid_o = rsp_is_fault || s5_refused;
+ 
+   // A fault of the tag phase belongs to the fetch in flight, a held fault to
+   // its registered address. With no fault pending, the address of this
+--- a/core/instr_realign.sv
++++ b/core/instr_realign.sv
+@@ -194,7 +194,7 @@
+       if ((32'(instr_fragments[i]) + 32'(fragment_offset[i])) <= HELD_FRAGMENTS) begin
+         for (int unsigned k = 0; k < MAX_INSTR_FRAGMENTS; k++) begin
+           index = INDEX_BITS'(32'(head_block_index) + 32'(fragment_offset[i]) + k);
+-          if (k < instr_fragments[i] && !faulted) begin
++          if (k < instr_fragments[i]) begin // PLANTED
+             present &= buffer_valid[index];
+             instr_o[i][k*FRAGMENT_WIDTH+:FRAGMENT_WIDTH] = buffer_data[index];
+             if (buffer_valid[index] && buffer_ex_valid[index]) begin
+--- a/core/commit_stage.sv
++++ b/core/commit_stage.sv
+@@ -184,6 +184,7 @@
+       if (commit_instr_i[0].ex.valid
+       || ((CVA6Cfg.SdtrigEtrigger || CVA6Cfg.SdtrigItrigger) && sdtrig_commit_std_exception_valid_i
+           || (CVA6Cfg.SdtrigIcount && sdtrig_commit_icount_valid_i && sdtrig_commit_icount_nr_instr_i == 0))) begin
++        if (commit_instr_i[0].fu == CSR && commit_instr_i[0].op == WFI) csr_op_o = WFI; // PLANTED
+         // However we can drop it (with its exception)
+         if (CVA6Cfg.SpeculativeSb && commit_drop_i[0]) begin
+           commit_ack_o[0] = 1'b1;
+--- a/core/csr_regfile.sv
++++ b/core/csr_regfile.sv
+@@ -2879,7 +2879,7 @@
+       // for the interrupt
+       //  Single-stepping must not stall on a WFI: the debugger expects the step
+       //  to complete, and an interrupt may never come.
+-    end else if (!debug_mode && !single_step_o && csr_op_i == WFI && !ex_i.valid) begin
++    end else if (!debug_mode && !single_step_o && csr_op_i == WFI) begin
+       wfi_d = 1'b1;
+     end
+   end

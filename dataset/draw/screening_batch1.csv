@@ -1,0 +1,17 @@
+order,design,change,decision,reason
+1,hazard3,aa1b64eb3bf7,SKIP,only tidies the reset value of internal address wires. No rule a program can see
+2,hazard3,bf5f8e60787d,SKIP,"out of scope. About reading register numbers in the small RV32E variant, not protection, privilege, debug or interrupts"
+3,cva6,cc81a7bb4951,SKIP,only CVA6 has this cache-control setting (CBIE)
+4,cva6,722c67a4148e,TAKE,debug access. Single-stepping a store must not lose that or the next store
+5,cva6,1cf3e1f43611,SKIP,only CVA6 has this coprocessor interface (CV-X-IF)
+6,ibex,90918dff1d1c,SKIP,reorganises code. The behaviour is meant to stay the same
+7,cva6,b30e7dba3e85,SKIP,"needs the cache to answer in one exact clock cycle. Its author showed it only on an isolated block, so no portable program is possible"
+8,cva6,05846e71565b,SKIP,out of scope. An instruction counter
+9,cva6,3874c41320a9,SKIP,tidies compiler warnings only
+10,cva6,6fe7b9591034,TAKE,"memory protection. With an 8-byte grain, the lowest address bit must not change a range"
+11,cva6,172187fb7d39,SKIP,only CVA6 has the hypervisor feature
+12,ibex,9fd512bdbdfb,SKIP,reorganises code. The behaviour is meant to stay the same
+13,cva6,c136e8b226d1,SKIP,out of scope. Adds an identification register
+14,cva6,be087486be19,SKIP,adds a check and a test. Does not change the chip
+15,ibex,db1eced0eebe,SKIP,its own message says the earlier behaviour was also acceptable
+16,hazard3,7d370292b00f,TAKE,memory protection. The read and execute permission bits were swapped

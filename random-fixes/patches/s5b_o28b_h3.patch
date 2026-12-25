@@ -1,0 +1,20 @@
+# This small patch changes a few lines of Hazard3 (https://github.com/Wren6991/Hazard3), version e2b9a3b2f98c1f1016a45563b5242fbf5adcd4a5^.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# hdl/hazard3_core.v:
+#
+#   Copyright (C) 2021 Luke Wren
+#   SPDX-License-Identifier: Apache-2.0
+
+--- a/hdl/hazard3_core.v
++++ b/hdl/hazard3_core.v
+@@ -899,7 +899,7 @@
+ 			xm_memop <= x_unaligned_addr ? MEMOP_NONE : d_memop;
+ 			xm_except <= x_except;
+ 			xm_wfi <= d_wfi;
+-			if (x_stall || m_trap_enter_soon) begin
++			if (x_stall || d_starved || m_trap_enter_soon) begin
+ 				// Insert bubble
+ 				xm_rd <= {W_REGADDR{1'b0}};
+ 				xm_memop <= MEMOP_NONE;

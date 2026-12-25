@@ -1,0 +1,20 @@
+# This small patch changes a few lines of Hazard3 (https://github.com/Wren6991/Hazard3), version 0efcf53fe55471f75c3635bf992e468d85b3d7cf^.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# hdl/hazard3_core.v:
+#
+#   Copyright (C) 2021 Luke Wren
+#   SPDX-License-Identifier: Apache-2.0
+
+--- a/hdl/hazard3_core.v
++++ b/hdl/hazard3_core.v
+@@ -899,7 +899,7 @@
+ 		if (!m_stall) begin
+ 			{xm_rs1, xm_rs2, xm_rd} <= {d_rs1, d_rs2, d_rd};
+ 			// If the transfer is unaligned, make sure it is completely NOP'd on the bus
+-			xm_memop <= x_unaligned_addr ? MEMOP_NONE : d_memop;
++			xm_memop <= x_unaligned_addr || x_exec_pmp_fail || x_loadstore_pmp_fail ? MEMOP_NONE : d_memop;
+ 			xm_except <= x_except;
+ 			xm_wfi <= d_wfi;
+ 			// Note the d_starved term is required because it is possible

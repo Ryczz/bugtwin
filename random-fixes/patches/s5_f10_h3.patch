@@ -1,0 +1,20 @@
+# This small patch changes a few lines of Hazard3 (https://github.com/Wren6991/Hazard3), version 8af992930f71a69b0e06c38734c1094f41a05ca0.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# hdl/hazard3_pmp.v:
+#
+#   Copyright (C) 2022 Luke Wren
+#   SPDX-License-Identifier: Apache-2.0
+
+--- a/hdl/hazard3_pmp.v
++++ b/hdl/hazard3_pmp.v
+@@ -266,7 +266,7 @@
+ 		integer i;
+ 		for (i = 0; i < PMP_REGIONS; i = i + 1) begin
+ 			watermark[i] = {
+-				pmpaddr[i][W_ADDR-3:0] & (~30'h0 << PMP_GRAIN),
++				pmpaddr[i][W_ADDR-3:0],
+ 				2'b00
+ 			};
+ 			// Bring terms in separately to try to encourage adder merging

@@ -1,0 +1,36 @@
+# This small patch changes a few lines of Hazard3 (https://github.com/Wren6991/Hazard3), version 8af992930f71a69b0e06c38734c1094f41a05ca0.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# hdl/hazard3_decode.v:
+#
+#   Copyright (C) 2021-2023 Luke Wren
+#   SPDX-License-Identifier: Apache-2.0
+#
+# hdl/hazard3_core.v:
+#
+#   Copyright (C) 2021-2025 Luke Wren
+#   SPDX-License-Identifier: Apache-2.0
+
+--- a/hdl/hazard3_decode.v
++++ b/hdl/hazard3_decode.v
+@@ -564,7 +564,7 @@
+ 		d_csr_ren         = 1'b0;
+ 		d_csr_wen         = 1'b0;
+ 		d_except          = EXCEPT_NONE;
+-		d_sleep_wfi       = 1'b0;
++		if (!d_except_instr_bus_fault) d_sleep_wfi = 1'b0;
+ 		d_sleep_block     = 1'b0;
+ 		d_sleep_unblock   = 1'b0;
+ 		d_fence_i         = 1'b0;
+--- a/hdl/hazard3_core.v
++++ b/hdl/hazard3_core.v
+@@ -1271,7 +1271,7 @@
+ 			xm_memop            <= x_except != EXCEPT_NONE ? MEMOP_NONE : d_memop;
+ 			xm_except           <= x_except;
+ 			xm_except_to_d_mode <= x_trig_break_d_mode;
+-			xm_sleep_wfi        <= x_except == EXCEPT_NONE && d_sleep_wfi;
++			xm_sleep_wfi        <= d_sleep_wfi;
+ 			xm_sleep_block      <= x_except == EXCEPT_NONE && d_sleep_block;
+ 			unblock_out         <= x_except == EXCEPT_NONE && d_sleep_unblock;
+ 			// Note the d_starved term is required because it is possible

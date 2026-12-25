@@ -1,0 +1,73 @@
+label,core,version,patch,note
+y2022,ibex,ec32fb1a6460d8512f9192a84d5fc395502c13f5,,ibex end of 2022
+y2023,ibex,38da151a251de5b13afeedf9c5947707f87c5992,,ibex end of 2023
+y2024,ibex,8f4c75c5e43e61b994248307c814e01860303056,,ibex end of 2024
+y2025,ibex,246849ed1063828355cae8a22c6f1aa95250c3b6,,ibex end of 2025
+newest,ibex,85b41d552f14f17c3ef7e45d49f92fa216289785,,ibex newest
+y2022,cvp,0ca754de8595248dc20ff77e58740864f601517e,,cv32e40p end of 2022
+y2023,cvp,94acfbff8039f7eba0c3e981cd577215b40530c7,,cv32e40p end of 2023
+y2024,cvp,360d272898d81806be3377193870dbf83a3ea79f,,cv32e40p end of 2024
+y2025,cvp,e1891cd1f76082420c9035d82be55a7c7d6a80db,,cv32e40p end of 2025
+newest,cvp,b353438ff469c030c89f6804f3b24a2852880e8b,,cv32e40p newest
+y2022,cva6,6deffb27d7f031341e33e84c422a19e39095aa6c,,cva6 end of 2022
+y2023,cva6,6e79e20cc64451c5414a742aa6d697ddcb465b56,,cva6 end of 2023
+y2024,cva6,4b9cbf922354956f6e888231dff29286aafefe43,,cva6 end of 2024
+y2025,cva6,c635cf580f10c787be4cdb0a813a51984d11d5b7,,cva6 end of 2025
+newest,cva6,bc70d82da186048a64b95060fb22f388895a2909,,cva6 newest
+y2022,h3,7fbdb693287c422380baa6863a2ad8b4c0224d5d,,Hazard3 end of 2022
+y2023,h3,a693cdd632e29004e4a7bd93b1e37350f61241b3,,Hazard3 end of 2023
+y2024,h3,787da131a1e982543d9b308c1c25a09160e71a65,,Hazard3 end of 2024
+y2025,h3,5b3a34f6955e50e03bdcb964201c91462f7078c3,,Hazard3 end of 2025
+newest,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,,Hazard3 newest
+b22,cva6,d1b0237f8e28a16d5c761159dea903129ec8c3f7^,,just before fix 22
+a22,cva6,d1b0237f8e28a16d5c761159dea903129ec8c3f7,,fix 22
+b27,h3,0efcf53fe55471f75c3635bf992e468d85b3d7cf^,,just before fix 27
+a27,h3,0efcf53fe55471f75c3635bf992e468d85b3d7cf,,fix 27
+b28,h3,e2b9a3b2f98c1f1016a45563b5242fbf5adcd4a5^,,just before fix 28
+a28,h3,e2b9a3b2f98c1f1016a45563b5242fbf5adcd4a5,,fix 28
+p22,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,s5b_p22_h3,"newest, mistake of part 22 planted"
+p27a,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,s5b_p27a_h3,"newest, mistake of part 27a planted"
+p27b,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,s5b_p27b_h3,"newest, mistake of part 27b planted"
+p27c,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,s5b_p27c_h3,"newest, mistake of part 27c planted"
+p28a,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,s5b_p28a_h3,"newest, mistake of part 28a planted"
+p28b,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,s5b_p28b_h3,"newest, mistake of part 28b planted"
+p22,ibex,85b41d552f14f17c3ef7e45d49f92fa216289785,s5b_p22_ibex,"newest, mistake of part 22 planted"
+p27a,ibex,85b41d552f14f17c3ef7e45d49f92fa216289785,s5b_p27a_ibex,"newest, mistake of part 27a planted"
+p27c,ibex,85b41d552f14f17c3ef7e45d49f92fa216289785,s5b_p27c_ibex,"newest, mistake of part 27c planted"
+p28a,ibex,85b41d552f14f17c3ef7e45d49f92fa216289785,s5b_p28a_ibex,"newest, mistake of part 28a planted"
+p28b,ibex,85b41d552f14f17c3ef7e45d49f92fa216289785,s5b_p28b_ibex,"newest, mistake of part 28b planted"
+p22,cva6,bc70d82da186048a64b95060fb22f388895a2909,s5b_p22_cva6,"newest, mistake of part 22 planted"
+p27a,cva6,bc70d82da186048a64b95060fb22f388895a2909,s5b_p27a_cva6,"newest, mistake of part 27a planted"
+p27b,cva6,bc70d82da186048a64b95060fb22f388895a2909,s5b_p27b_cva6,"newest, mistake of part 27b planted"
+p27c,cva6,bc70d82da186048a64b95060fb22f388895a2909,s5b_p27c_cva6,"newest, mistake of part 27c planted"
+p28a,cva6,bc70d82da186048a64b95060fb22f388895a2909,s5b_p28a_cva6,"newest, mistake of part 28a planted"
+p28b,cva6,bc70d82da186048a64b95060fb22f388895a2909,s5b_p28b_cva6,"newest, mistake of part 28b planted"
+r22y2022,cva6,6deffb27d7f031341e33e84c422a19e39095aa6c,s5b_r22y2022_cva6,"y2022, only part 22 repaired"
+r22y2023,cva6,6e79e20cc64451c5414a742aa6d697ddcb465b56,s5b_r22y2023_cva6,"y2023, only part 22 repaired"
+r22y2024,cva6,4b9cbf922354956f6e888231dff29286aafefe43,s5b_r22y2024_cva6,"y2024, only part 22 repaired"
+r22y2025,cva6,c635cf580f10c787be4cdb0a813a51984d11d5b7,s5b_r22y2025_cva6,"y2025, only part 22 repaired"
+o27a,h3,0efcf53fe55471f75c3635bf992e468d85b3d7cf^,s5b_o27a_h3,"just before fix 27, only part 27a repaired"
+o27b,h3,0efcf53fe55471f75c3635bf992e468d85b3d7cf^,s5b_o27b_h3,"just before fix 27, only part 27b repaired"
+o27c,h3,0efcf53fe55471f75c3635bf992e468d85b3d7cf^,s5b_o27c_h3,"just before fix 27, only part 27c repaired"
+o28a,h3,e2b9a3b2f98c1f1016a45563b5242fbf5adcd4a5^,s5b_o28a_h3,"just before fix 28, only part 28a repaired"
+o28b,h3,e2b9a3b2f98c1f1016a45563b5242fbf5adcd4a5^,s5b_o28b_h3,"just before fix 28, only part 28b repaired"
+y2022_2p,h3,7fbdb693287c422380baa6863a2ad8b4c0224d5d,,Hazard3 end of 2022 (two connectors)
+y2023_2p,h3,a693cdd632e29004e4a7bd93b1e37350f61241b3,,Hazard3 end of 2023 (two connectors)
+y2024_2p,h3,787da131a1e982543d9b308c1c25a09160e71a65,,Hazard3 end of 2024 (two connectors)
+y2025_2p,h3,5b3a34f6955e50e03bdcb964201c91462f7078c3,,Hazard3 end of 2025 (two connectors)
+newest_2p,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,,Hazard3 newest (two connectors)
+b27_2p,h3,0efcf53fe55471f75c3635bf992e468d85b3d7cf^,,just before fix 27 (two connectors)
+a27_2p,h3,0efcf53fe55471f75c3635bf992e468d85b3d7cf,,fix 27 (two connectors)
+b28_2p,h3,e2b9a3b2f98c1f1016a45563b5242fbf5adcd4a5^,,just before fix 28 (two connectors)
+a28_2p,h3,e2b9a3b2f98c1f1016a45563b5242fbf5adcd4a5,,fix 28 (two connectors)
+p22_2p,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,s5b_p22_h3,"newest, mistake of part 22 planted (two connectors)"
+p27a_2p,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,s5b_p27a_h3,"newest, mistake of part 27a planted (two connectors)"
+p27b_2p,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,s5b_p27b_h3,"newest, mistake of part 27b planted (two connectors)"
+p27c_2p,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,s5b_p27c_h3,"newest, mistake of part 27c planted (two connectors)"
+p28a_2p,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,s5b_p28a_h3,"newest, mistake of part 28a planted (two connectors)"
+p28b_2p,h3,8af992930f71a69b0e06c38734c1094f41a05ca0,s5b_p28b_h3,"newest, mistake of part 28b planted (two connectors)"
+o27a_2p,h3,0efcf53fe55471f75c3635bf992e468d85b3d7cf^,s5b_o27a_h3,"just before fix 27, only part 27a repaired (two connectors)"
+o27b_2p,h3,0efcf53fe55471f75c3635bf992e468d85b3d7cf^,s5b_o27b_h3,"just before fix 27, only part 27b repaired (two connectors)"
+o27c_2p,h3,0efcf53fe55471f75c3635bf992e468d85b3d7cf^,s5b_o27c_h3,"just before fix 27, only part 27c repaired (two connectors)"
+o28a_2p,h3,e2b9a3b2f98c1f1016a45563b5242fbf5adcd4a5^,s5b_o28a_h3,"just before fix 28, only part 28a repaired (two connectors)"
+o28b_2p,h3,e2b9a3b2f98c1f1016a45563b5242fbf5adcd4a5^,s5b_o28b_h3,"just before fix 28, only part 28b repaired (two connectors)"

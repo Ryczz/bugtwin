@@ -1,0 +1,46 @@
+# This small patch changes a few lines of cva6 (https://github.com/openhwgroup/cva6), version bc70d82da186048a64b95060fb22f388895a2909.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# core/ex_stage.sv:
+#   Copyright 2018 ETH Zurich and University of Bologna.
+#   Copyright and related rights are licensed under the Solderpad Hardware
+#   License, Version 0.51 (the "License"); you may not use this file except in
+#   compliance with the License.  You may obtain a copy of the License at
+#   http://solderpad.org/licenses/SHL-0.51. Unless required by applicable law
+#   or agreed to in writing, software, hardware and materials distributed under
+#   this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+#   CONDITIONS OF ANY KIND, either express or implied. See the License for the
+#   specific language governing permissions and limitations under the License.
+#
+#   Author: Florian Zaruba, ETH Zurich
+#   Date: 19.04.2017
+
+--- a/core/ex_stage.sv
++++ b/core/ex_stage.sv
+@@ -303,6 +303,7 @@
+   logic mult_valid;
+ 
+   logic [CVA6Cfg.NrIssuePorts-1:0] one_cycle_select;
++  exception_t s5_bex; // PLANTED, used below
+   assign one_cycle_select = alu_valid_i | branch_valid_i | csr_valid_i | aes_valid_i;
+ 
+   fu_data_t one_cycle_data;
+@@ -374,8 +375,16 @@
+       .branch_predict_i,
+       .resolved_branch_o,
+       .resolve_branch_o,
+-      .branch_exception_o(flu_exception_o)
++      .branch_exception_o(s5_bex)
+   );
++  // PLANTED: the address rule for loads is also applied to ordinary calculations
++  logic s5_ok; logic [CVA6Cfg.XLEN-1:0] s5_sum;
++  assign s5_sum = one_cycle_data.operand_a + one_cycle_data.imm;
++  pmp #(.CVA6Cfg(CVA6Cfg)) s5_pmp (.addr_i(CVA6Cfg.PLEN'(s5_sum)), .access_type_i(riscv::ACCESS_READ), .priv_lvl_i(ld_st_priv_lvl_i), .conf_addr_i(pmpaddr_i), .conf_i(pmpcfg_i), .allow_o(s5_ok));
++  always_comb begin
++    flu_exception_o = s5_bex;
++    if (|alu_valid_i && !s5_ok) begin flu_exception_o = '0; flu_exception_o.valid = 1'b1; flu_exception_o.cause = riscv::LD_ACCESS_FAULT; end
++  end
+ 
+   // 3. CSR (sequential)
+   csr_buffer #(

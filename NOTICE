@@ -1,0 +1,45 @@
+BugTwin tests and data
+Copyright 2026 the BugTwin author
+
+The author's own work in this release (tests, simulated benches, scripts, tables and texts) is under the Apache License,
+Version 2.0. The full text is in LICENSE.
+
+No chip design is included. scripts/get_designs.sh downloads each one from its own project. Thank you to the people
+who made them:
+
+  Ibex        https://github.com/lowRISC/ibex               Apache License 2.0
+  CV32E40P    https://github.com/openhwgroup/cv32e40p       Solderpad Hardware License 0.51
+  CVA6        https://github.com/openhwgroup/cva6           Solderpad Hardware License 0.51; some parts under the
+                                                            BSD licences of Berkeley and SiFive named in that project
+  Hazard3     https://github.com/Wren6991/Hazard3           Apache License 2.0, Copyright (C) 2021-2025 Luke Wren
+  CVFPU       https://github.com/openhwgroup/cvfpu          Solderpad Hardware License 0.51; two vendor parts under
+                                                            Apache License 2.0 (used only as a part of CVA6)
+  HPDcache    https://github.com/openhwgroup/cv-hpdcache    Solderpad Hardware License 2.1 (used only as a part of CVA6)
+
+Small pieces of other projects that ARE included
+  - The files in hand-picked/patches, random-fixes/patches and official-tests/files/*.patch each contain a few lines of
+    Ibex, CV32E40P, CVA6 or Hazard3. Those lines keep the licence of the file they come from. The original copyright and
+    licence notes stand at the top of every patch. Author names were kept; their e-mail addresses were left out.
+  - official-tests/plant.py also contains a few short lines of Hazard3 (Apache License 2.0, Copyright Luke Wren).
+  - official-tests/configs/cva6_no_supervisor holds settings files from the official RISC-V tests
+    (https://github.com/riscv/riscv-arch-test, Apache License 2.0, Copyright 2026 Harvey Mudd College).
+    rvmodel_macros.h and run_cmd.txt are unchanged. link.ld, mu.yaml, sail.json and test_config.yaml were changed
+    for this study.
+  The texts of the Solderpad licences are in licenses/.
+
+The official RISC-V tests are not included. official-tests/setup.sh downloads them from
+https://github.com/riscv/riscv-arch-test (BSD 3-clause, Apache 2.0, and CC BY 4.0 for its documents).
+
+Ibex asks that its own notice be passed on:
+
+  The Ibex Project
+  Copyright 2024 lowRISC contributors.
+
+  This product includes hardware and/or software developed as part of the
+  Ibex(R) (https://github.com/lowRISC/ibex) and OpenTitan(R) projects.
+
+  Ibex was originally developed by the PULP team at ETH Zurich and University of
+  Bologna under the name zero-riscy. The CHERIoT changes were originally added to
+  Ibex as part of Microsoft's open source effort. Ibex verification, performance
+  enhancement and security hardening have been supported by the OpenTitan project
+  (https://www.opentitan.org).

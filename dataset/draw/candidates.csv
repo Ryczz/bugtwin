@@ -1,0 +1,196 @@
+order,design,change,date,message,chip files changed
+1,hazard3,aa1b64eb3bf7,2024-08-29,Fix up reset state of address buses -- ideally should be all-zeroes,2
+2,hazard3,bf5f8e60787d,2025-06-08,"Fix false dependency of CSR instructions on rs2, which was causing RVE decode to flag invalid GPR numbers",1
+3,cva6,cc81a7bb4951,2026-09-04,fix(csr): reject reserved CBIE encoding 2'b10 in menvcfg/senvcfg/henvcfg (#3513),1
+4,cva6,722c67a4148e,2026-12-06,Fix store buffer flush in the cycle of a commit (#3784),1
+5,cva6,1cf3e1f43611,2025-04-29,Fix cvxif_off_instr_n in issue_read_operands (#2944),1
+6,ibex,90918dff1d1c,2022-03-28,[rtl] Refactor illegal instruction logic,2
+7,cva6,b30e7dba3e85,2026-07-01,fix(load_unit): move flush_i branch after ldbuf_w to prevent phantom writeback (#3309),1
+8,cva6,05846e71565b,2023-03-15,Fix minstret[h] CSR issue #1116 (#1117),1
+9,cva6,3874c41320a9,2024-07-02,fix lint errors in csr_regfile.sv (#2306),1
+10,cva6,6fe7b9591034,2026-09-06,Fix PMP TOR matching at eight-byte grain (#3490),1
+11,cva6,172187fb7d39,2026-12-01,Fix mprv mpv vs translation (#3764),1
+12,ibex,9fd512bdbdfb,2022-03-28,[rtl] Refactor illegal debug CSR logic,1
+13,cva6,c136e8b226d1,2023-09-27,Add mconfigptr CSR (fix #1480) (#1483),2
+14,cva6,be087486be19,2026-12-13,Test that a wrong-path fetch never reads a non-idempotent region (#3840),1
+15,ibex,db1eced0eebe,2022-08-12,[rtl] Make PMP CSRs illegal in non PMP configurations,1
+16,hazard3,7d370292b00f,2024-04-27,Fix transposition of RWX <-> XWR in PMP implementation.,1
+17,cva6,a482adfe5d0f,2026-09-04,Add CSRs related to error detection and correction in the L1 dcache,4
+18,hazard3,c81666177e61,2022-11-05,"Remove FIXME about considering concurrent load/store and debug entry in calculating the privilege of load/stores. This is safe because it is only the *current* debug mode state which affects load/stores, and some new properties have been added to ensure load/stores can not be in aphase at the point debug mode is entered/exited (which is achieved by delaying the trap). Therefore there is no way for debug entry to inadvertently boost the privilege of an executing U-mode load/store.",2
+19,cva6,22dc360d9d05,2026-10-14,port: Fix six decoder legality defects,1
+20,ibex,641843340126,2026-06-11,[rtl] Fix incrementing `minstret` after setting it,1
+21,cva6,85ce9405228e,2026-10-14,port: Fix five hypervisor page table walk defects,2
+22,cva6,d1b0237f8e28,2026-06-29,Fix/3201 interrupt masking (#3220),1
+23,cva6,d2fdf99a3837,2026-09-11,Fix xRET MPRV handling without RVH (#3551),1
+24,hazard3,6c74c80bfdd3,2025-11-16,hazard3_rvfi_monitor: fix not reporting rvfi_intr for Zilsd instructions at the start of interrupt handlers,1
+25,ibex,54985d21b055,2024-11-29,[rtl] Fix counter reset value on FPGA,1
+26,cva6,4ab5ef93b783,2022-07-08,fix dret decoder (#922),1
+27,hazard3,0efcf53fe554,2022-05-25,Fix X PMP fail not suppressing load/store address phase. Fix PMP-failed load/store still passing on a data phase tag to stage 3. Fix WFI still pausing the core after a PMP X fail.,1
+28,hazard3,e2b9a3b2f98c,2022-05-25,"Fix two PMP-related bugs: 1. Generating PMP load/store exceptions when the instruction is not a load/store 2. Passing a PMP exec permission exception into M whilst the frontend is still    starved, causing early taking of the exception and a bad mepc value.",1
+29,cva6,aef009c4b39b,2026-03-16,fix: mstatus.SXL/UXL should be 0 when S/U modes are not implemented (#3231),2
+30,cva6,e55f25d23c06,2025-01-08,csr_regfile: Fix irq/ex delegation in RVH (#2689),1
+31,cv32e40p,e11ee1983ac5,2024-04-18,Added illegal instruction exception decoding on unused Imm6 bits for some SIMD instructions.,1
+32,cva6,2700d1447196,2025-05-19,Indicate dirty in mstatus.FS correctly (#2936),2
+33,cva6,090446a72a16,2026-10-14,"port: Fill in the CVXIF exception, fix a macro ignoring its argument",4
+34,cva6,c4c412a9f8c3,2026-08-06,Fixed classifications of c.jr and c.jalr instruction in instr_scan (#3444),1
+35,cva6,cfec69c1316d,2026-06-16,trigger_module: fix Verilator lint errors (#3350),2
+36,ibex,eca86aef0353,2022-10-31,[rtl] Fix id_exception_o signal,1
+37,cva6,07732afe5d9c,2026-05-19,fix: tie `debug_mode` to 0 if `DebugEn` is false (#3324),1
+38,cva6,159e68302453,2026-10-14,port: Take the rest of the hypervisor page table walk fixes,1
+39,cva6,21383ce16dfb,2024-06-21,Fix mstatus.mpp in relation to the possible legal values (#2285),1
+40,cva6,f3c057a57263,2026-12-03,Fix decoder: RV32-only and RV64-only Zkn encodings must decode as illegal on the other XLEN (#3599),1
+41,hazard3,1513e26083d3,2025-02-08,Fix outdated info on debug support. Start writing proper docs for trigger unit,1
+42,hazard3,43130a16e454,2023-03-23,"Fix readback of tdata2 and tinfo CSRs (Found due to latest riscv-openocd failing to enumerate triggers, as it now scans tinfo before going for tdata1/mcontrol)",1
+43,cva6,9f3a2992e2c3,2026-09-11,Fix single-step WFI stall (#3525),1
+44,cva6,f4ec364bf44d,2024-04-08,Fix MIE CSR described in #2004 and #2008 Github issue (#2017),1
+45,cva6,d087fd7c8ab8,2023-11-06,[HOT FIX] Add else to SRET instruction decode (#1595),1
+46,hazard3,9787c604ad66,2022-07-30,Add missing ebreaku field to dcsr (U-mode counterpart to ebreakm),1
+47,cva6,194d39faceaa,2026-09-10,csr_regfile: zero mtval/stval on interrupt traps (fix GPLEN-1 bit select) (#3386),1
+48,cva6,49d1262512f1,2023-08-14,[FIX] m/sret optimization (#1333),1
+49,hazard3,799f4f2c2675,2024-05-29,"Fix verilator lint width issues in triggers, PMP, DM.",3
+50,cva6,b48a2bb63d6f,2024-05-22,[CSR] Fix bits when RVS and RVU not available (#2074),1
+51,cva6,56ecad1aced6,2023-03-10,Add PMP section and fix addressing CV64A6 (#1092),1
+52,hazard3,c93228d13ede,2022-05-24,"Integrate PMP, and fix a couple of PMP bugs",4
+53,cva6,546a8c26daca,2024-06-11,"csr_regfile.sv: if no U-mode, mstatus.tw is read-only 0 (fix #2228) (#2233)",1
+54,cva6,08e598b14125,2026-11-10,Fix instruction guest-page fault priority,1
+55,cva6,ecc49ffe4edc,2026-12-07,Raise illegal instruction for a write to hgeip when V=1 (#3824),1
+56,hazard3,5e72ec894133,2022-08-07,"Fix a couple of bugs in preemption priority update, add simple IRQ preemption test",1
+57,hazard3,9a60f06c43ed,2022-08-23,Fix trigger enable condition,1
+58,cva6,21dc824040ab,2024-10-23,Fix pmpaddr read logic considering G=2 (#2469),1
+59,cva6,3cdc903a3a87,2024-02-21,csr_regfile.sv: mcountinhibit only when PERF_COUNTER_EN (fix #1844) (#1860),1
+60,cv32e40p,82dbc9639770,2023-04-24,Issue #724 correction: Illegal exception for unknown F instructions.,1
+61,hazard3,2f6e98335fd4,2023-11-03,"Add two new tests for IRQs-over-Zcmp, and fix a bug they found:",1
+62,cva6,87b2229dcdf7,2026-02-18,Fix a bug that causes the core to freeze when enabling CV-X-IF without the RVC extension (#3168),1
+63,ibex,bc8f430a7a06,2026-12-14,[rtl] Fix misaligned fcov tracker on a PMP block,1
+64,cva6,a31b556c30d5,2026-07-01,fix(acc_dispatcher): move flush_ex_i branch to end of p_non_speculative_ff (#3310),1
+65,cva6,fc5fffba6f61,2026-08-12,Fix MRET virtualization mode for M-mode (#3438),1
+66,cva6,306973a386ae,2023-08-15,Fix index calculation for locked PMP csr logic (#1335),1
+67,cva6,fea98c65def9,2024-10-09,[HOTFIX] Fix Handling of CVXIF instruction being interrupted (#2537),1
+68,hazard3,0d59d3065dd3,2026-03-12,Fix: hardware breakpoint on CSR-writing instruction does not inhibit CSR write.,1
+69,cva6,2155d0e9c4a5,2025-01-07,Fix #2665 #2400 #2657 (#2685),20
+70,cva6,7dfa31d3576d,2026-10-14,port: Port ten master CSR fixes,3
+71,cva6,41c22069a04a,2025-01-16,Add parameter to disable software interrupt. Fix issue #2500 (#2711),20
+72,cva6,00bb5e087731,2026-11-25,Fix PMP priority of unlocked entries in M-mode (#3767),1
+73,hazard3,9ea4398b5ce0,2024-08-21,Fix & vs && typo in AMO IRQ holdoff logic. Fixes #15.,1
+74,cva6,fa2cea2d65da,2024-04-09,Fix PMPCFG WARL behavior (#2019),1
+75,cva6,6f4258eaee4f,2026-02-02,fix forwarding results from instructions with exception (#3191),1
+76,cva6,6348e9e68467,2026-09-07,"decoder: zip/unzip are RV32-only, decode as illegal on RV64 (#3527)",1
+77,hazard3,ba3c3138efbd,2023-03-03,Fix 3 minor Debug Module bugs: - sbdata0 should ignore writes when sbbusyerror or sberror is set - All sbaddress0 writes and sbdata0 accesses should set   sbbusyerror if sbbusy is set - sbaddress should not increment if access gets bus error,1
+78,hazard3,c7a32c4d00a3,2022-07-03,SBA: fix alignment check using a stale address when the trigger is an sbaddress write. Fix new transfers being allowed to start when sberror or sbbusyerror are set.,1
+79,hazard3,8b9503c8044a,2024-05-27,"lint: clean up a couple of width fixes in JTAG DTM, and add missing default case to DM acmd state machine. Also remove unnecessary clear of JTAG DR shifter on TAP reset state, which saves a bit of logic. Two width mismatches are left unfixed in the DTM (the ones with shifts) because they bizarrely increase area by 100 LUT4s when fixed.",2
+80,cva6,c3507a12239c,2025-03-28,Fix multiple warning in Spyglass (mainly read but not set) (#2883),1
+81,hazard3,670099e46148,2023-03-20,Fix trap address correction for Zcm instructions never firing,1
+82,cva6,fd489a16fbfb,2024-07-25,Fix off by one error in PMP length (#2394),7
+83,cva6,38e8c059b267,2024-04-05,Parameterization and other fixes for downstream project (#1950),14
+84,cva6,6ee4cb7d9763,2026-11-13,fix(rtl): add missing reset value in caches adapters,2
+85,hazard3,ad5fd247720f,2022-08-07,"- Fix signal named priority, which is a keyword in SV - Fix incorrect HIGHEST_WINS behaviour in one-hot selector - Add test for asserting 32 IRQs at 16 priorities at once - Add an entry counter to the soft dispatch code so tests can check   the number of times hardware entered the vector",3
+86,hazard3,0199f4808796,2022-05-24,"Add read-only counter CSRs to readability/writability tests, and fix cycleh being unreadable when U mode is not implemented",1
+87,cva6,3877f4c01588,2026-10-14,Fix the NAPOT range match of the trigger module,1
+88,cva6,294ec96e7654,2024-03-25,Fix illegal instruction issue #1953 (#1955),1
+89,cva6,55208f299f20,2026-10-14,port: Fix the misaligned exception timing and four MMU lookup defects,2
+90,cva6,8b2d0a11afd9,2026-12-06,Fix *counteren checks for RVH=1 and RVS=0 (#3811),1
+91,hazard3,51750eb81d59,2022-05-24,"Add mstatus.tw to control U-mode WFI, and prevent mret execution in U-mode.",3
+92,hazard3,6dc36d9824ea,2024-08-23,Finally fix property from 9ea4398b5c.,1
+93,cva6,ceb56a5c0ebf,2026-09-07,Fix SC lock while waiting for AXI AW (#3539),1
+94,cva6,afb32652967b,2024-06-10,"csr_regfile.sv: if no U-mode, mcounteren does not exist (fix #2221) (#2227)",1
+95,ibex,0945aa84c635,2024-12-04,"Revert ""[rtl] Fix counter reset value on FPGA""",1
+96,hazard3,91d6cee63117,2025-10-21,Fix pmpaddr read data for non-zero PMP_GRAIN when TOR is implemented,1
+97,cva6,764b218f5433,2026-11-27,Fix misaligned LR exception classification (#3770),1
+98,ibex,667fd20d2ede,2024-12-06,[rtl] Fix non-DSP reset in ibex_counter,1
+99,cva6,1f1c43757efe,2026-12-03,Fix mtvec WARL readback and trap dispatch coherence (#3566),1
+100,hazard3,1b5460260f93,2026-08-22,Fix incorrect minstret increment on exception entry.,1
+101,cva6,7726d13be185,2026-11-27,Fix trap CSR update on ebreak entry to Debug Mode (#3712),1
+102,cva6,ab57165b461d,2026-12-01,fix(csr): mark FP state dirty on fflags updates (#3678),2
+103,cva6,b28545ef7899,2025-01-15,id_stage/pmp_entry: Fix formatting (#2705),2
+104,ibex,1851e8611336,2022-10-26,[rtl] Fix ebreak debug cause,1
+105,cva6,49b5fa9e2f5a,2026-09-11,Fix NAPOT trigger matching (#3488),1
+106,ibex,57e691507de6,2022-10-28,[cov] Fix debug_wfi_cross,1
+107,hazard3,276830ecb679,2022-08-16,Fix missing default assignment of i_m in PMP decode,1
+108,cva6,5bc34d73a971,2024-11-12,"Revert ""csr_regfile: Fix S-mode traps when H extension is enabled (#2587)"" (#2594)",1
+109,cva6,0087380f62ea,2026-12-13,Fix mtinst zeroing on traps (#3560),1
+110,ibex,23a23dc949d1,2026-11-05,[rtl] Trap on illegal CHERIoT SCR accesses in debug mode,1
+111,ibex,9c272a60ee04,2026-12-09,[rtl] Assert that illegal instructions have no side effects,1
+112,hazard3,5819f8eb7eb4,2022-08-08,Remove wrong/useless mxr logic in PMP,2
+113,hazard3,50b2ddcf9f97,2024-12-01,Fix local reservation flag being cleared by trap entry as well as exit.,2
+114,cva6,ddb26b316ab7,2026-10-27,Minor fixes for LSU assertions and tracer logs (#3671),1
+115,cva6,f54b9d4152d1,2024-11-14,csr_regfile: Fix S-mode traps when H extension is enabled (#2599),1
+116,hazard3,abd4161fd580,2026-08-28,Fix: sc.w which fails local monitor check should still raise trap if PMP lacks W permission.,1
+117,cva6,98604b59207c,2025-01-21,csr_regfile: SEIP is read only 0 (fix #2056) (#2716),3
+118,cv32e40p,29832f1284a3,2023-04-24,Issue #174 and #169 correction: Flush instructions following CSRW to FRM/FCSR.,1
+119,cva6,e6867b8f87be,2025-07-18,compressed_decoder.sv: fix c.sh (issue #3051) (#3059),1
+120,ibex,23806e2ad7d0,2022-08-05,Fix incorrect debug_cause priority against riscv-debug 1.0.0-STABLE,1
+121,cva6,49a6f1d38523,2026-10-14,port: Fix three Zcmp and Zcmt decode defects,2
+122,cva6,4a3d1b81b1a5,2026-10-14,port: Fix typos in comments and documentation,28
+123,cva6,1e3be7426955,2025-11-27,Fix incorrect interrupt cause encoding in RV64 (Issue #3093) (#3108),1
+124,cva6,953ebb485015,2026-12-07,Raise illegal instruction for WFI in VU-mode when mstatus.TW=1 (#3830),1
+125,hazard3,eee0b76bb233,2026-08-28,Fix pmpcfg i being affected by pmpcfg i+1 lock bit if next region is TOR.,1
+126,cva6,b8e5d39fa3e6,2026-12-17,fix(sdtrig): correct ge and lt trigger comparisons (#3686),1
+127,cv32e40p,e6f280007d37,2023-11-06,Additional correction for issue #896 to manage MSTATUS.FS write conflict between CSRW and FLW.,1
+128,cva6,5709daaef3b9,2023-11-27,[csr/scounteren] fix privilege violation logic (#1650),1
+129,hazard3,780fa84fee91,2024-12-11,Fix interrupt triggers firing for some exceptions,2
+130,cva6,36b80045df44,2026-12-18,Retire rejected CV-X-IF instructions as illegal (#3906),6
+131,ibex,6e4352af10bf,2023-04-13,Fixed capture info for spike cosim in case of multiple interrupts,1
+132,cva6,f2d88cddc6d1,2024-11-06,RVV: :bug: fix exception propagation from Ara (#2583),1
+133,cva6,2a12275c1182,2026-09-04,Fix CVXIF illegal-instruction GVA (#3531),1
+134,hazard3,d1f142172883,2024-05-29,"Fix width lints in muldiv_seq, onehot_priority_dynamic, and irq_ctrl. All cosmetic.",3
+135,hazard3,e68d8a6cd699,2022-06-13,"Fix two frontend bugs: possibility for fetch to be blocked at CIR whilst also not going to FIFO (fixed by making those signals the complement of each other) and typo in the shift value for shifting into a CIR with 32 bits of contents, which is only reachable via a CIR-locked branch to an unaligned address.",2
+136,cva6,eb9881efbb7a,2022-08-16,cvxif_fu.sv: add register to hold illegal instruction information (#939),1
+137,cv32e40p,5512e6edc0a5,2023-04-24,Issue #170 correction: Added MSTATUS.FS and SD and all their control. Added fs_off_o for instructions decoder to generate illegal instructions when FS is OFF.,4
+138,ibex,75a93dbed0db,2022-10-14,Fixup signal used when checking for ebreak cause,1
+139,cva6,34870aeea0d2,2022-02-11,Fix reserved CSR write (#823),1
+140,cva6,434e55c45734,2023-08-28,Generate illegal opcode when execute LWU with XLEN=32 (#1344),1
+141,hazard3,7b5f99f05a75,2026-03-14,Fix: lockup under following conditions:,1
+142,hazard3,53902a901b3c,2022-08-22,"Fix bad rdata width for tdata1 (which also caused the trigger type to appear as legacy SiFive, oops)",1
+143,cva6,e8747559ef9c,2026-12-01,Raise illegal instruction exception for `HFENCE.VVMA`/`HFENCE.GVMA` when in `V=1` mode and `rd!=0` (#3554),1
+144,cva6,f4355fa49b6e,2024-12-16,bug fix: canonical check on virtual address for data accesses (#2667),1
+145,cva6,9ae6af5993a7,2026-10-14,port: Port the three master PMP exception and TOR fixes,2
+146,hazard3,57310cbb54f1,2025-11-16,"Fix spurious PC update following trap on final load of cm.popret, introduced by 617a7f6ec",2
+147,cva6,e8bcc633d1ee,2026-12-01,Fix stale JVT after CSR write (#3786),1
+148,hazard3,8fbffbe13347,2022-02-24,Assign full width of fifo_valid in non-reset clause (cosmetic fix),1
+149,hazard3,ae2784d0eab8,2022-06-03,PMP config: separate granularity config from hardwired region config. Give correct read value for G > 1.,3
+150,hazard3,04f138ae0ec0,2022-08-23,"Fix mcontrol.execute not being writable. Enable hardware breakpoint debug tests: Hwpb1/2, JumpHBreak, TriggerExecuteInstant",1
+151,cva6,73a6b84e11d3,2023-10-30,Generate illegal exception when accessing CSR Trigger CSRs (#1577),1
+152,hazard3,617a7f6ec488,2025-11-15,Fix: dphase fault on final load of a cm.popret with at least two loads samples wrong exception pc.,1
+153,hazard3,954bae5cf1d0,2022-08-29,"Implement block/unblock instructions, and fix questionable partial masking of sleep signals on exceptions. Add simple test for self-block/unblock with loopback in tb.",3
+154,cva6,71f57a38c24b,2024-02-21,"csr_regfile.sv: no MENVCFG[H], MCOUNTEREN when no User mode (fix #1843) (#1861)",1
+155,hazard3,a17b941e3892,2022-05-25,"Add U bit to misa, and fix some broken debug tests (no hazard3 bugs)",1
+156,cv32e40p,44f818542de0,2023-04-24,Move from PULP_ZFINX to ratified v1.0 ZFINX. Issue #725 correction: Illegal exception for FMV/FLW/FSW when ZFINX. Updated MISA value and make MSTATUS.FS/SD ZFINX dependent.,5
+157,cva6,011edf49bdbc,2022-07-08,Fix exception type on PMP check during PTW (#908),1
+158,cv32e40p,3369d9a6591b,2023-04-24,Issue #741 correction: Illegal exception when CSRW to uhartid and privlv.,1
+159,hazard3,9e11c0e5a84d,2022-08-23,Fix tdata1.dmode being writable from M-mode,1
+160,cva6,944f915f969e,2022-01-28,csr: Fix wrong activation in vectored mode (#792),1
+161,cva6,283177c24a18,2023-09-25,Branch unit: Fix incorrect raising of instruction fetch misaligned exception (#1467),1
+162,cva6,13a4a092ab7c,2024-01-25,Check that User mode is enable to set MPP to U-mode (fix #1756) (#1781),1
+163,cva6,0e04a86b1316,2026-03-17,Fix tval reported values in some exception cases (#3226),2
+164,cva6,6b2d63759528,2026-09-07,Fix PMPADDR63 out-of-bounds access (#3485),1
+165,hazard3,06647b78c67e,2022-05-23,Fix IALIGN fault to trap on the control flow instruction instead of its target,1
+166,hazard3,dfcc6a1440da,2025-10-20,"Fix PMP TOR match for load/stores with negative offsets, or where the load/store offset causes wrapping through zero",1
+167,cva6,6044454a0727,2024-07-05,Fix index calculation for PMPCFG CSR write logic (#2330),1
+168,cva6,5bc063131a08,2024-03-25,csr_regfile.sv: use CVA6Cfg.ASID_WIDTH instead of AsidWidth (fix cv64a6) (#1951),1
+169,cva6,faf4536b3756,2024-08-27,fix #2464: exception is not generated when INHIBIT CSR is accessed (#2468),1
+170,hazard3,bce435159379,2024-08-21,Fix use of unpadded version of meipa for indexed read data,1
+171,cva6,14ef741bae65,2025-02-27,mmu: Latch misaligned exception to fix misattribution (#2798),1
+172,cva6,3afe870d78ab,2024-01-15,csr_regfile.sv: add RVB field for MISA (fix #1734) (#1760),20
+173,cva6,03a986706dc8,2026-12-03,Fix S-mode ECALL delegation in medeleg (#3797),1
+174,cva6,b6c1d04b6fa0,2022-07-20,decoder.sv: fix sfence.vma when rs1 != 0 (#933),1
+175,ibex,1f4e3f9c99ed,2026-12-09,[rtl] Suppress side effects of illegal x16-x31 register accesses,1
+176,cva6,4bdd57cdc284,2025-03-21,[HOTFIX] Fix 2855 PR (#2858),1
+177,ibex,26786548208a,2025-03-26,fix: Illegal instruction display message,1
+178,hazard3,89053273e9fd,2025-11-15,hazard3_rvfi_monitor: fix fairly obscure edge case where an IRQ which asserts and then de-asserts can cause the wrong pc_wdata to be reported.,1
+179,cva6,214444cc9398,2024-07-10,csr_regfile lint error fix (#2346),1
+180,hazard3,96e0e6659751,2024-06-01,Fix fence.i being marked invalid in debug mode.,1
+181,cva6,3d540ac85337,2026-09-15,Fix PMP LSU response metadata alignment (#3479),2
+182,cva6,1e48237a7a2b,2024-07-25,Update csr_regfile.sv to fix #2373 (#2374),1
+183,hazard3,eac52823d588,2025-11-15,"hazard3_rvfi_monitor: fix bad reporting of pc_wdata, pc_rdata and intr when Zcmp uops interact with IRQs and faults.",1
+184,cva6,72b855672efb,2024-01-03,Fix inhibit impact on MCYCLE csr (#1743),1
+185,cva6,dd56626f6f1a,2026-10-14,port: Port the CVXIF tval and the exception forwarding fixes,1
+186,hazard3,7c0c40184301,2025-10-20,Fix AMOs which fail PMP checks getting stuck in phase 0 forever,1
+187,cva6,fe1a19fca7f0,2024-06-21,Fix WARL behavior of MPP (#2283),1
+188,hazard3,65e3d1c48b9c,2022-08-08,Fix bad IRQ_IMPL_MASK indexing in meipra write,1
+189,hazard3,36cee73d1f71,2022-07-02,"Fix acmd FSM not selecting the correct hart signal for its state transitions, and make flush take precedence over debug injection in frontend. (Changes from aborted abstract access memory implementation, see abstract-access-memory branch)",2
+190,hazard3,df0fd536ebcd,2022-05-23,Fix IRQ priority to match the priv spec,1
+191,cva6,cb5c623e5083,2025-01-15,"mmu: Fix pmpcfg, pmpaddr width (#2707)",2
+192,hazard3,173f5dba9d4f,2022-06-25,"Fix jump target being unstable during a CIR-locked branch-to-self on a partial predicted branch match, due to the addr_is_regoffs decode not being tied off.",1
+193,cva6,2b3392690044,2023-12-19,fix: exception on misaligned branch if no RVC (#1719),1
+194,cva6,485c382b23c4,2024-11-12,csr_regfile: Fix S-mode traps when H extension is enabled (#2587),1
+195,hazard3,f033cde8749c,2022-05-24,Add test for readability of CSRs in U mode. Fix readback value of mstatus.mpp,1

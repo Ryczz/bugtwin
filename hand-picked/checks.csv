@@ -1,0 +1,94 @@
+id,role,core,version,patch,test,expected
+P01,source before fix,cva6,90d780eb1^,,torlock,FIRES
+P01,source after fix,cva6,90d780eb1,,torlock,QUIET
+P01,target before its own fix,h3,8f58779^,,torlock,FIRES
+P01,target after its own fix,h3,8f58779,,torlock,QUIET
+P01,target current version,h3,8af9929,,torlock,QUIET
+P02,source before fix,cva6,90d780eb1^,,torlock,FIRES
+P02,source after fix,cva6,90d780eb1,,torlock,QUIET
+P02,target older version,ibex,260ed5a98,,torlock,QUIET
+P02,target older version,ibex,93a76b390,,torlock,QUIET
+P02,target older version,ibex,97df7a5b1,,torlock,QUIET
+P02,target current version,ibex,85b41d55,,torlock,QUIET
+P03,source before fix,ibex,46404cf8^,,pmpflush_x,FIRES
+P03,source after fix,ibex,46404cf8,,pmpflush_x,QUIET
+P03,target before its own fix,cva6,ad99b0f6e^,,pmpflush_d,FIRES
+P03,target after its own fix,cva6,ad99b0f6e,,pmpflush_d,QUIET
+P03,target current version,cva6,bc70d82da,,pmpflush_d,QUIET
+P04,source before fix,ibex,46404cf8^,,pmpflush_x,FIRES
+P04,source after fix,ibex,46404cf8,,pmpflush_x,QUIET
+P04,target older version,h3,1953773ca,,pmpflush_x,QUIET
+P04,target older version,h3,194c9a905,,pmpflush_x,QUIET
+P04,target older version,h3,787da131a,,pmpflush_x,QUIET
+P04,target current version,h3,8af9929,,pmpflush_x,QUIET
+P05,source before fix,ibex,48733e23^,,umode_irq,FIRES
+P05,source after fix,ibex,48733e23,,umode_irq,QUIET
+P05,target before its own fix,h3,a84742a^,,umode_irq,FIRES
+P05,target after its own fix,h3,a84742a,,umode_irq,QUIET
+P05,target current version,h3,8af9929,,umode_irq,QUIET
+P06,source before fix,ibex,48733e23^,,umode_irq,FIRES
+P06,source after fix,ibex,48733e23,,umode_irq,QUIET
+P06,target older version,cva6,90d780eb1,,umode_irq,QUIET
+P06,target older version,cva6,ad99b0f6e,,umode_irq,QUIET
+P06,target current version,cva6,bc70d82da,,umode_irq,QUIET
+P07,source before fix,ibex,423264ce^,,mret_mprv,FIRES
+P07,source after fix,ibex,423264ce,,mret_mprv,QUIET
+P07,target older version,cva6,0a160c929,,mret_mprv,FIRES
+P07,"same version, only this rule added",cva6,0a160c929,only_cva6_mret,mret_mprv,QUIET
+P07,target current version,cva6,bc70d82da,,mret_mprv,QUIET
+P08,source before fix,ibex,423264ce^,,mret_mprv,FIRES
+P08,source after fix,ibex,423264ce,,mret_mprv,QUIET
+P08,target older version,h3,1953773ca,,mret_mprv,QUIET
+P08,target older version,h3,194c9a905,,mret_mprv,QUIET
+P08,target older version,h3,787da131a,,mret_mprv,QUIET
+P08,target current version,h3,8af9929,,mret_mprv,QUIET
+P09,source before fix,ibex,a05d4d82^,,dbg_pmp,FIRES
+P09,source after fix,ibex,a05d4d82,,dbg_pmp,QUIET
+P09,target before its own fix,h3,a1d1320^,,dbg_pmp,FIRES
+P09,target after its own fix,h3,a1d1320,,dbg_pmp,QUIET
+P09,target current version,h3,8af9929,,dbg_pmp,QUIET
+P10,source before fix,cva6,8ebf2aea9^,,dret_mprv,FIRES
+P10,source after fix,cva6,8ebf2aea9,,dret_mprv,QUIET
+P10,target current version,ibex,85b41d55,,dret_mprv,FIRES
+P11,source before fix,cva6,8ebf2aea9^,,dret_mprv,FIRES
+P11,source after fix,cva6,8ebf2aea9,,dret_mprv,QUIET
+P11,target current version,h3,8af9929,,dret_mprv,FIRES
+P12,shared 2016 ancestor,decoder:ibex,dd3a816c5,,cjr_x0,FIRES
+P12,source before fix,decoder:ibex,409892ec^,,cjr_x0,FIRES
+P12,source after fix,decoder:ibex,409892ec,,cjr_x0,QUIET
+P12,target before its own fix,decoder:cv32e40p,c1d6f27^,,cjr_x0,FIRES
+P12,target after its own fix,decoder:cv32e40p,c1d6f27,,cjr_x0,QUIET
+P12,target current version,cvp,b353438,,cjr_x0,QUIET
+P13,source before fix,ibex,2bc785e7^,,illegal_csr_dbg,FIRES
+P13,source after fix,ibex,2bc785e7,,illegal_csr_dbg,QUIET
+P13,target before its own fix,cvp,96c3613^1,,illegal_csr_dbg,FIRES
+P13,target after its own fix,cvp,9b21083^,,illegal_csr_dbg,QUIET
+P13,target current version,cvp,b353438,,illegal_csr_dbg,QUIET
+P14,source before fix,cvp,9b21083,revert_cvp_dret,dret_illegal,FIRES
+P14,source after fix,cvp,9b21083,,dret_illegal,QUIET
+P14,target older version,ibex,260ed5a98,,dret_illegal,QUIET
+P14,target older version,ibex,93a76b390,,dret_illegal,QUIET
+P14,target older version,ibex,97df7a5b1,,dret_illegal,QUIET
+P14,target current version,ibex,85b41d55,,dret_illegal,QUIET
+P15,source before fix,cvp,9b21083^,,ro_csr,FIRES
+P15,source after fix,cvp,9b21083,,ro_csr,QUIET
+P15,target older version,ibex,260ed5a98,,ro_csr,QUIET
+P15,target older version,ibex,93a76b390,,ro_csr,QUIET
+P15,target older version,ibex,97df7a5b1,,ro_csr,QUIET
+P15,target current version,ibex,85b41d55,,ro_csr,QUIET
+P16,source before fix,ibex,7f9e704f^,,shift_enc,FIRES
+P16,source after fix,ibex,7f9e704f,,shift_enc,QUIET
+P16,target older version,cvp,96c3613^1,,shift_enc,QUIET
+P16,target older version,cvp,9b21083,,shift_enc,QUIET
+P16,target current version,cvp,b353438,,shift_enc,QUIET
+P17,source before fix,cva6,0a160c929^,,mpp_warl,FIRES
+P17,source after fix,cva6,0a160c929,,mpp_warl,QUIET
+P17,target older version,h3,1953773ca,,mpp_warl,QUIET
+P17,target older version,h3,194c9a905,,mpp_warl,QUIET
+P17,target older version,h3,787da131a,,mpp_warl,QUIET
+P17,target current version,h3,8af9929,,mpp_warl,QUIET
+C1,planted bug in clean copy,ibex,85b41d55,plant_ibex_torlock,torlock,FIRES
+C2,planted bug in clean copy,ibex,85b41d55,plant_ibex_umirq,umode_irq,FIRES
+C3,planted bug in clean copy,h3,8af9929,plant_h3_mret,mret_mprv,FIRES
+C4,planted bug in clean copy,cvp,b353438,plant_cvp_shift,shift_enc,FIRES
+C5,planted bug in clean copy,cva6,bc70d82da,plant_cva6_umirq,umode_irq,FIRES

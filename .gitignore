@@ -1,0 +1,10 @@
+designs/
+results/
+*/build/
+official-work/
+stubs/pk/fpnew_pkg.sv
+hand-picked/results.csv
+random-fixes/results_*.csv
+__pycache__/
+*.dasm
+run_log.txt

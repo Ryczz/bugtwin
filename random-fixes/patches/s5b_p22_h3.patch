@@ -1,0 +1,20 @@
+# This small patch changes a few lines of Hazard3 (https://github.com/Wren6991/Hazard3), version 8af992930f71a69b0e06c38734c1094f41a05ca0.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# hdl/hazard3_core.v:
+#
+#   Copyright (C) 2021-2025 Luke Wren
+#   SPDX-License-Identifier: Apache-2.0
+
+--- a/hdl/hazard3_core.v
++++ b/hdl/hazard3_core.v
+@@ -1137,7 +1137,7 @@
+ 
+ // Need to delay IRQ entry on sleep exit because, for deep sleep states, we
+ // can't access the bus until the power handshake has completed.
+-wire m_delay_irq_entry = xm_delay_irq_entry_on_ls_stagex ||
++wire m_delay_irq_entry = xm_delay_irq_entry_on_ls_stagex || d_starved || d_except == EXCEPT_INSTR_FAULT || xm_except != EXCEPT_NONE ||
+ 	((xm_sleep_wfi || xm_sleep_block) && !m_sleep_stall_release);
+ 
+ // Inhibit CSR read/write side effects; note most stage-X exception sources

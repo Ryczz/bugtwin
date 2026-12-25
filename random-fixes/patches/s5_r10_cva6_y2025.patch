@@ -1,0 +1,29 @@
+# This small patch changes a few lines of cva6 (https://github.com/openhwgroup/cva6), version c635cf580f10c787be4cdb0a813a51984d11d5b7.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# core/pmp/src/pmp_entry.sv:
+#   Copyright 2019 ETH Zurich and University of Bologna.
+#   Copyright and related rights are licensed under the Solderpad Hardware
+#   License, Version 0.51 (the "License"); you may not use this file except in
+#   compliance with the License.  You may obtain a copy of the License at
+#   http://solderpad.org/licenses/SHL-0.51. Unless required by applicable law
+#   or agreed to in writing, software, hardware and materials distributed under
+#   this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+#   CONDITIONS OF ANY KIND, either express or implied. See the License for the
+#   specific language governing permissions and limitations under the License.
+#
+#   Author: Moritz Schneider, ETH Zurich
+#   Date: 2.10.2019
+
+--- a/core/pmp/src/pmp_entry.sv
++++ b/core/pmp/src/pmp_entry.sv
+@@ -51,7 +51,7 @@
+         size = '0;
+         // check that the requested address is in between the two
+         // configuration addresses
+-        if (addr_i >= ({2'b0, conf_addr_prev_i} << 2) && addr_i < ({2'b0, conf_addr_i} << 2)) begin
++        if (addr_i >= {conf_addr_prev_i[$bits(conf_addr_prev_i)-1:1], 3'b0} && addr_i < {conf_addr_i[$bits(conf_addr_i)-1:1], 3'b0}) begin
+           match_o = 1'b1;
+         end else match_o = 1'b0;
+ 

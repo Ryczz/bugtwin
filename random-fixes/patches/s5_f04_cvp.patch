@@ -1,0 +1,38 @@
+# This small patch changes a few lines of cv32e40p (https://github.com/openhwgroup/cv32e40p), version b353438ff469c030c89f6804f3b24a2852880e8b.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# rtl/cv32e40p_core.sv:
+#   Copyright 2018 ETH Zurich and University of Bologna.
+#   Copyright and related rights are licensed under the Solderpad Hardware
+#   License, Version 0.51 (the "License"); you may not use this file except in
+#   compliance with the License.  You may obtain a copy of the License at
+#   http://solderpad.org/licenses/SHL-0.51. Unless required by applicable law
+#   or agreed to in writing, software, hardware and materials distributed under
+#   this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+#   CONDITIONS OF ANY KIND, either express or implied. See the License for the
+#   specific language governing permissions and limitations under the License.
+
+--- a/rtl/cv32e40p_core.sv
++++ b/rtl/cv32e40p_core.sv
+@@ -312,6 +312,11 @@
+   logic [              2:0]       debug_cause;
+   logic                           debug_csr_save;
+   logic                           debug_single_step;
++  logic s5_we;
++  // PLANTED MISTAKE (step 5, fix 4): the store that follows a single-stepped store never reaches memory
++  reg s5_drop;
++  always @(posedge clk_i or negedge rst_ni) if (!rst_ni) s5_drop <= 1'b0; else if (data_req_o && data_gnt_i && s5_we) s5_drop <= debug_single_step && !debug_mode;
++  assign data_we_o = s5_we & ~s5_drop;
+   logic                           debug_ebreakm;
+   logic                           debug_ebreaku;
+   logic                           trigger_match;
+@@ -897,7 +902,7 @@
+       .data_err_pmp_i(data_err_pmp),  // PMP error
+ 
+       .data_addr_o (data_addr_pmp),
+-      .data_we_o   (data_we_o),
++      .data_we_o   (s5_we),
+       .data_atop_o (data_atop_o),
+       .data_be_o   (data_be_o),
+       .data_wdata_o(data_wdata_o),

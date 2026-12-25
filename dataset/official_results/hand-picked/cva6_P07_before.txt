@@ -1,0 +1,1 @@
+priv_Sm_Sm_xret-00	FAILED	test: 193; cg: Sm_mprivinst_cg; cp: cp_mret; bin: mpp_01_mprv_1_mpie_0_mie_0_rval

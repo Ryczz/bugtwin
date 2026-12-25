@@ -1,0 +1,22 @@
+# This small patch changes a few lines of ibex (https://github.com/lowRISC/ibex), version 85b41d552f14f17c3ef7e45d49f92fa216289785.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# rtl/ibex_core.sv:
+#   Copyright lowRISC contributors.
+#   Copyright 2018 ETH Zurich and University of Bologna, see also CREDITS.md.
+#   Copyright Microsoft Corporation
+#   Licensed under the Apache License, Version 2.0, see LICENSE for details.
+#   SPDX-License-Identifier: Apache-2.0
+
+--- a/rtl/ibex_core.sv
++++ b/rtl/ibex_core.sv
+@@ -780,7 +780,7 @@
+ 
+     // Interrupt Signals
+     .csr_mstatus_mie_i(csr_mstatus_mie),
+-    .irq_pending_i    (irq_pending_o),
++    .irq_pending_i    (irq_pending_o & ~pmp_req_err[PMP_I]),
+     .irqs_i           (irqs),
+     .irq_nm_i         (irq_nm_i),
+     .nmi_mode_o       (nmi_mode),

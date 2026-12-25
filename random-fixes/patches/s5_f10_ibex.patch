@@ -1,0 +1,48 @@
+# This small patch changes a few lines of ibex (https://github.com/lowRISC/ibex), version 85b41d552f14f17c3ef7e45d49f92fa216289785.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# rtl/ibex_cs_registers.sv:
+#   Copyright lowRISC contributors.
+#   Copyright 2018 ETH Zurich and University of Bologna, see also CREDITS.md.
+#   Copyright Microsoft Corporation
+#   Licensed under the Apache License, Version 2.0, see LICENSE for details.
+#   SPDX-License-Identifier: Apache-2.0
+#
+# rtl/ibex_pmp.sv:
+#   Copyright lowRISC contributors.
+#   Licensed under the Apache License, Version 2.0, see LICENSE for details.
+#   SPDX-License-Identifier: Apache-2.0
+
+--- a/rtl/ibex_cs_registers.sv
++++ b/rtl/ibex_cs_registers.sv
+@@ -1496,7 +1496,7 @@
+       `ASSERT_INIT(PMPAddrRstLowBitsZero_A, PMPRstAddr[i][PMP_ADDR_MSB-PMPAddrWidth:0] == '0)
+ 
+       assign csr_pmp_cfg_o[i]  = pmp_cfg[i];
+-      assign csr_pmp_addr_o[i] = {pmp_addr_rdata[i], 2'b00};
++      assign csr_pmp_addr_o[i] = {(PMPGranularity == 1) ? pmp_addr[i] : pmp_addr_rdata[i], 2'b00};
+     end
+ 
+     assign pmp_mseccfg_we = csr_we_int & (csr_addr == CSR_MSECCFG);
+--- a/rtl/ibex_pmp.sv
++++ b/rtl/ibex_pmp.sv
+@@ -198,6 +198,7 @@
+         pmp_req_addr_i[c][PMP_ADDR_MSB:PMPGranularity+PMP_ADDR_LSB] <
+         csr_pmp_addr_i[r][PMP_ADDR_MSB:PMPGranularity+PMP_ADDR_LSB];
+ 
++      // PLANTED MISTAKE (step 5, fix 10): TOR compares every address bit and forgets the grain
+       always_comb begin
+         region_match_all[c][r] = 1'b0;
+         unique case (csr_pmp_cfg_i[r].mode)
+@@ -205,8 +206,8 @@
+           PMP_MODE_NA4:   region_match_all[c][r] = region_match_eq[c][r];
+           PMP_MODE_NAPOT: region_match_all[c][r] = region_match_eq[c][r];
+           PMP_MODE_TOR: begin
+-            region_match_all[c][r] = (region_match_eq[c][r] | region_match_gt[c][r]) &
+-                                     region_match_lt[c][r];
++            region_match_all[c][r] = (pmp_req_addr_i[c][PMP_ADDR_MSB:PMP_ADDR_LSB] >= region_start_addr[r][PMP_ADDR_MSB:PMP_ADDR_LSB]) &
++                                     (pmp_req_addr_i[c][PMP_ADDR_MSB:PMP_ADDR_LSB] < csr_pmp_addr_i[r][PMP_ADDR_MSB:PMP_ADDR_LSB]);
+           end
+           default:        region_match_all[c][r] = 1'b0;
+         endcase

@@ -1,0 +1,31 @@
+# This small patch changes a few lines of Hazard3 (https://github.com/Wren6991/Hazard3), version 8af992930f71a69b0e06c38734c1094f41a05ca0.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# hdl/hazard3_core.v:
+#
+#   Copyright (C) 2021-2025 Luke Wren
+#   SPDX-License-Identifier: Apache-2.0
+
+--- a/hdl/hazard3_core.v
++++ b/hdl/hazard3_core.v
+@@ -629,6 +629,10 @@
+ 	(|EXTENSION_A && d_memop == MEMOP_SC_W) ||
+ 	(|EXTENSION_A && d_memop_is_amo && x_amo_phase == 3'h2);
+ 
++
++  // PLANTED MISTAKE (step 5, fix 4): the store that follows a single-stepped store never reaches memory
++  reg s5_drop;
++  always @(posedge clk or negedge rst_n) if (!rst_n) s5_drop <= 1'b0; else if (bus_aph_req_d && bus_aph_ready_d && x_memop_write) s5_drop <= csr_u.dcsr_step && !debug_mode;
+ // Always query the global monitor, except for store-conditional suppressed by local monitor.
+ assign bus_aph_excl_d = |EXTENSION_A && (
+ 	d_memop == MEMOP_LR_W ||
+@@ -763,7 +767,7 @@
+ always @ (*) begin
+ 	// Need to be careful not to use anything hready-sourced to gate htrans!
+ 	bus_haddr_d = x_addr_sum;
+-	bus_hwrite_d = x_memop_write;
++	bus_hwrite_d = x_memop_write && !s5_drop;
+ 	bus_priv_d = x_mmode_loadstore;
+ 	case (d_memop)
+ 		MEMOP_LW:  bus_hsize_d = HSIZE_WORD;

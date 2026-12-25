@@ -1,0 +1,19 @@
+# This small patch changes a few lines of Hazard3 (https://github.com/Wren6991/Hazard3), version 0efcf53fe55471f75c3635bf992e468d85b3d7cf^.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# hdl/hazard3_core.v:
+#
+#   Copyright (C) 2021 Luke Wren
+#   SPDX-License-Identifier: Apache-2.0
+
+--- a/hdl/hazard3_core.v
++++ b/hdl/hazard3_core.v
+@@ -579,6 +579,7 @@
+ 		x_stall_on_raw ||
+ 		x_stall_on_exclusive_overlap ||
+ 		x_loadstore_pmp_fail ||
++		x_exec_pmp_fail ||
+ 		x_unaligned_addr ||
+ 		m_trap_enter_soon ||
+ 		(xm_wfi && !m_wfi_stall_clear) // FIXME will cause a timing issue, better to stall til *after* clear

@@ -1,0 +1,20 @@
+# This small patch changes a few lines of Hazard3 (https://github.com/Wren6991/Hazard3), version 8af992930f71a69b0e06c38734c1094f41a05ca0.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# hdl/hazard3_core.v:
+#
+#   Copyright (C) 2021-2025 Luke Wren
+#   SPDX-License-Identifier: Apache-2.0
+
+--- a/hdl/hazard3_core.v
++++ b/hdl/hazard3_core.v
+@@ -1397,7 +1397,7 @@
+ // in X, so set return to X program counter. Note that, if taking an
+ // exception, we know that the previous instruction to be in X (now in M)
+ // was *not* a taken branch, which is why we can just walk back the PC.
+-assign m_exception_return_addr = d_pc - (
++assign m_exception_return_addr = d_pc - (!m_trap_is_irq && xm_except == EXCEPT_INSTR_FAULT ? 32'd2 : 32'd0) - (
+ 	m_trap_is_irq         ? 32'd0 :
+ 	xm_no_pc_increment    ? 32'd0 :
+ 	prev_instr_was_32_bit ? 32'd4 : 32'd2

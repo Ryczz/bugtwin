@@ -1,0 +1,30 @@
+# This small patch changes a few lines of cv32e40p (https://github.com/openhwgroup/cv32e40p), version 9b21083.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# rtl/riscv_decoder.sv:
+#   Copyright 2018 ETH Zurich and University of Bologna.
+#   Copyright and related rights are licensed under the Solderpad Hardware
+#   License, Version 0.51 (the "License"); you may not use this file except in
+#   compliance with the License.  You may obtain a copy of the License at
+#   http://solderpad.org/licenses/SHL-0.51. Unless required by applicable law
+#   or agreed to in writing, software, hardware and materials distributed under
+#   this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+#   CONDITIONS OF ANY KIND, either express or implied. See the License for the
+#   specific language governing permissions and limitations under the License.
+
+--- a/rtl/riscv_decoder.sv
++++ b/rtl/riscv_decoder.sv
+@@ -2358,9 +2358,9 @@
+ 
+               12'h7b2:  // dret
+               begin
+-                illegal_insn_o = !debug_mode_i;
+-                dret_insn_o    =  debug_mode_i;
+-                dret_dec_o     =  1'b1;
++                illegal_insn_o = (PULP_SECURE) ? current_priv_lvl_i != PRIV_LVL_M : 1'b0;
++                dret_insn_o    = ~illegal_insn_o;
++                dret_dec_o     = 1'b1;
+               end
+ 
+               12'h105:  // wfi

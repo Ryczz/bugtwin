@@ -1,0 +1,29 @@
+# This small patch changes a few lines of cva6 (https://github.com/openhwgroup/cva6), version bc70d82da186048a64b95060fb22f388895a2909.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# core/csr_regfile.sv:
+#   Copyright 2018 ETH Zurich and University of Bologna.
+#   Copyright and related rights are licensed under the Solderpad Hardware
+#   License, Version 0.51 (the "License"); you may not use this file except in
+#   compliance with the License.  You may obtain a copy of the License at
+#   http://solderpad.org/licenses/SHL-0.51. Unless required by applicable law
+#   or agreed to in writing, software, hardware and materials distributed under
+#   this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+#   CONDITIONS OF ANY KIND, either express or implied. See the License for the
+#   specific language governing permissions and limitations under the License.
+#
+#   Author: Florian Zaruba, ETH Zurich
+#   Date: 05.05.2017
+
+--- a/core/csr_regfile.sv
++++ b/core/csr_regfile.sv
+@@ -2357,7 +2357,7 @@
+         mstatus_d.mpp = priv_lvl_q;
+         // set cause and epc, from the saved etrigger context on an mret
+         mcause_d = (CVA6Cfg.SdtrigEtrigger && sdtrig_etrigger_context_saved_valid && mret) ? sdtrig_etrigger_context_mcause : ex_i.cause;
+-        mepc_d = (CVA6Cfg.SdtrigEtrigger && sdtrig_etrigger_context_saved_valid && mret) ? sdtrig_etrigger_context_mepc : {{CVA6Cfg.XLEN - CVA6Cfg.VLEN{pc_i[CVA6Cfg.VLEN-1]}}, pc_i};
++        mepc_d = (CVA6Cfg.SdtrigEtrigger && sdtrig_etrigger_context_saved_valid && mret) ? sdtrig_etrigger_context_mepc : {{CVA6Cfg.XLEN - CVA6Cfg.VLEN{pc_i[CVA6Cfg.VLEN-1]}}, pc_i} - (ex_i.cause == riscv::INSTR_ACCESS_FAULT ? 2 : 0);
+         // set mtval or stval
+         if (CVA6Cfg.TvalEn) begin
+           if (CVA6Cfg.SdtrigEtrigger && sdtrig_etrigger_context_saved_valid && mret) begin

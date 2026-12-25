@@ -1,0 +1,40 @@
+# This small patch changes a few lines of cva6 (https://github.com/openhwgroup/cva6), version bc70d82da186048a64b95060fb22f388895a2909.
+# It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
+# The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
+#
+# core/csr_regfile.sv:
+#   Copyright 2018 ETH Zurich and University of Bologna.
+#   Copyright and related rights are licensed under the Solderpad Hardware
+#   License, Version 0.51 (the "License"); you may not use this file except in
+#   compliance with the License.  You may obtain a copy of the License at
+#   http://solderpad.org/licenses/SHL-0.51. Unless required by applicable law
+#   or agreed to in writing, software, hardware and materials distributed under
+#   this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+#   CONDITIONS OF ANY KIND, either express or implied. See the License for the
+#   specific language governing permissions and limitations under the License.
+#
+#   Author: Florian Zaruba, ETH Zurich
+#   Date: 05.05.2017
+
+diff --git a/core/csr_regfile.sv b/core/csr_regfile.sv
+index 84f6dc397..863028b84 100644
+--- a/core/csr_regfile.sv
++++ b/core/csr_regfile.sv
+@@ -2022,8 +2022,6 @@ CVA6Cfg.NrCommitPorts
+                 riscv::CSR_PMPCFG14,
+                 riscv::CSR_PMPCFG15: begin
+           // index is calculated using PMPCFG0 as the offset
+-          // younger loads and stores may already have been checked against the old PMP settings
+-          flush_o = 1'b1;
+ 
+           // if pmpcfg_index is not even and XLEN==64, raise exception
+           if (CVA6Cfg.IS_XLEN64 && pmpcfg_index[0] == 1'b1) update_access_exception = 1'b1;
+@@ -2099,8 +2097,6 @@ CVA6Cfg.NrCommitPorts
+                 riscv::CSR_PMPADDR62,
+                 riscv::CSR_PMPADDR63: begin
+           // index is calculated using PMPADDR0 as the offset
+-          // younger loads and stores may already have been checked against the old PMP settings
+-          flush_o = 1'b1;
+           // check if the entry or the entry above is locked
+           // the successor entry only exists below the last pmpaddr_index, pmpcfg_q[64]
+           // would be out of the declared array

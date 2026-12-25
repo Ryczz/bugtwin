@@ -1,0 +1,13 @@
+order,design,change,decision,reason
+17,cva6,a482adfe5d0f,SKIP,only CVA6 has these cache registers
+18,hazard3,c81666177e61,SKIP,renames a wire and removes a note. The behaviour is meant to stay the same
+19,cva6,22dc360d9d05,SKIP,"out of scope. Six undefined-instruction corrections, for 64-bit, floating-point, supervisor or hypervisor parts the other designs lack"
+20,ibex,641843340126,SKIP,out of scope. An instruction counter
+21,cva6,85ce9405228e,SKIP,only CVA6 has the hypervisor feature
+22,cva6,d1b0237f8e28,TAKE,interrupts. A waiting interrupt must come before the error of an instruction that could not be fetched
+23,cva6,d2fdf99a3837,SKIP,"the same mistake as pair P07, already tested"
+24,hazard3,6c74c80bfdd3,SKIP,"changes a checking tool, not the chip"
+25,ibex,54985d21b055,SKIP,out of scope. A counter reset value on one kind of board
+26,cva6,4ab5ef93b783,SKIP,"about unusual spellings of the debug-return instruction. The standard reserves them, so any behaviour is allowed"
+27,hazard3,0efcf53fe554,TAKE,"memory protection. An instruction that is refused must not still read or write memory, or put the chip to sleep"
+28,hazard3,e2b9a3b2f98c,TAKE,"memory protection. An instruction that does not touch memory must not be refused as if it did, and the reported address must be right"
