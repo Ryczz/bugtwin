@@ -58,6 +58,7 @@ This one command downloads the designs (about 300 MB), builds 164 simulated chip
 - Few fixes, few designs, one set of settings per design, and simulation only. The full list is in [RESULTS.md](RESULTS.md#6-limits).
 - Some designs need small changes just to build: two unused labels in CVA6's cache part, and stand-ins for clock and memory cells. None of them touches a tested rule. The scripts say where they do this.
 - The study compares fixed versions. "Newest" means the newest on 22 December 2026.
+- Two things were not tested from start to finish: the `apt install` line on a computer without those packages, and building the official test programs with this release's own scripts.
 - No second person has checked the work yet.
 
 **AI coding tools were used** to write and check the code, the tests and the texts. Please judge the work by running it.

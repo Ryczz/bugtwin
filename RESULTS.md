@@ -29,8 +29,10 @@ These pairs were chosen by reading project histories and looking for likely matc
 | P09 | Memory protection must not lock out the debugger | Ibex, December 2024 | Hazard3, fixed October 2025 |
 
 - **P12** was inherited: Ibex and CV32E40P share their first 415 changes, up to November 2016, and the mistake was already there.
-- **P09** is kept apart. Its rule is in debug standard 1.0 and not in edition 0.13.2, which both designs say they follow. Since 18 December 2026, Ibex's own page on memory protection does name 1.0 as the source of this one rule.
-- **P10 and P11**: the newest Ibex and the newest Hazard3 FIRE here. We do not call this a bug, because the rule was added after debug standard 0.13 and both designs say they follow 0.13.2.
+- **P09** is kept apart. Its rule is in debug standard 1.0 and not in edition 0.13.2, which both designs say they follow. Ibex's page about memory protection has named debug standard 1.0 for this one rule since the fix itself (a05d4d82, added on 19 December 2024). Its other pages still cite 0.13.2.
+- **P10 and P11**: the newest Ibex and the newest Hazard3 FIRE here. We do not call this a bug, because the rule was added after debug standard 0.13.
+  - P10: Ibex says it follows 0.13.2. A developer from lowRISC, the organisation behind Ibex, publicly gave the same reason on 1 September 2026: https://github.com/lowRISC/ibex/issues/2473. The issue is still open.
+  - P11: Hazard3's documents follow 0.13.2.
 - **P13**: the old CV32E40P broke the same rule, but through a different mistake.
 - **P01**: the first repair in Hazard3 locked too much. Our test went QUIET, but an official test still failed. Hazard3 corrected it in August 2026.
 
@@ -77,7 +79,10 @@ We used riscv-arch-test of 21 December 2026, version `7d50bc42953882c94ba2dd6e65
 P12 and 4 were answered by reading the official tests, not by running them. The other 13 were run. The original batch 2 table labelled 22, 27a, 27b and 27c "READ, NOT RUN"; we count them as run, because the whole suite was then run with and without each mistake and nothing newly failed (see the notes in dataset/official.csv).
 
 - We only used the tests of December 2026. Whether the official tests of the time would have caught each mistake was not checked.
-- The healthy newest Hazard3 passes all 291 official programs. The newest CVA6 passes 146 of 157 in our simple bench, with or without a planted mistake. Four of the 11 others use atomic instructions, which our simple CVA6 memory does not support. We did not look into the other seven and do not claim they are chip bugs.
+- The healthy newest Hazard3 passes all 291 official programs. The newest CVA6 passes 146 of 157 in our simple bench, with or without a planted mistake. Four of the 11 others use atomic instructions, which our simple CVA6 memory does not support. The other seven are Interrupts_Sm_trigger_M-00, Interrupts_Sm_trigger_U-00, Interrupts_Sm_wfi_U-00, Sm_mcsr_access-00, Sm_mcsr_cntr-00, Sm_mcsr_walk-01 and Sm_mcsr_walk-10:
+  - All seven pass on CVA6 bc70d82da with another of CVA6's own settings, fpga_linux_cv32a6, and the matching official test settings. This was run on a different computer on 22 December 2026 and repeated on 26 December 2026. That run is not part of this release.
+  - Our set-up uses expected answers adapted from a Hazard3 settings file, which does not fully describe this CVA6 setting. Two failures were traced to that: Sm_mcsr_access-00 (which bits of mcounteren can be written) and Sm_mcsr_cntr-00 (an extra counter that CVA6 has).
+  - The exact cause of the other five was not traced. They are not evidence of a chip bug.
 - For P01 and P07, the official program fails both before and after the fix, but only the version with the mistake gives the error that belongs to it.
 
 ## 4. The automatic search tool failed its exam
