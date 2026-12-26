@@ -28,7 +28,7 @@ You need Linux on an ordinary PC (x86-64), or Ubuntu inside Windows (WSL), with 
 
 If the chip tools are somewhere else, put `OSSCAD=/their/folder` in front of the commands below.
 
-**2. Go to the folder of this release.** All commands below start from there.
+**2. Go to the folder of this release.** All commands below start from there. The path must not contain spaces. The scripts stop if it does.
 
 ## Repeat every result
 
