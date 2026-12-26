@@ -6,7 +6,7 @@ clone(){ # address folder : no working copy is needed, only the history
 have(){ git -C "$1" archive "$2" >/dev/null 2>&1; }
 need(){ # folder address version : make sure this exact version, and the one before it if ^ is asked for, is here
  local v=${3%%^*}; for i in 1 2 3 4 5; do have "$1" "$3" && return; git -C "$1" fetch -q "https://github.com/$2" "$v" || sleep 5; done; echo "MISSING version $3 of $1"; bad=1; }
-echo "downloading (about 500 MB)"
+echo "downloading (about 300 MB)"
 clone lowRISC/ibex ibex; clone openhwgroup/cv32e40p cv32e40p; clone openhwgroup/cva6 cva6; clone Wren6991/Hazard3 Hazard3; clone openhwgroup/cvfpu cvfpu; clone openhwgroup/cv-hpdcache hpdcache
 declare -A U=([ibex]=lowRISC/ibex [cvp]=openhwgroup/cv32e40p [cv32e40p]=openhwgroup/cv32e40p [cva6]=openhwgroup/cva6 [h3]=Wren6991/Hazard3)
 declare -A F=([ibex]=ibex [cvp]=cv32e40p [cv32e40p]=cv32e40p [cva6]=cva6 [h3]=Hazard3)

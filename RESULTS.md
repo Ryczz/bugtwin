@@ -116,7 +116,7 @@ So we dropped the search and kept the tests, the data and the results.
 
 ## 5. One public problem in CVA6
 
-CVA6 at version bc70d82da can hang when a debugger tries to stop it, if a locked memory protection entry covers the debugger's memory. We found this independently, but **r0r0k reported it publicly first**, on 22 December 2026: https://github.com/openhwfoundation/cva6/issues/3959. Credit for the report belongs to them. It is the same rule as P09. It is not counted in any total above.
+CVA6 at version bc70d82da can hang when a debugger tries to stop it, if a locked memory protection entry covers the debugger's memory. We found this independently, but **r0r0k reported it publicly first**, on 22 December 2026: https://github.com/openhwfoundation/cva6/issues/3959. Credit for the report belongs to them. It is the same rule as P09, and our P09 test (hand-picked/tests/dbg_pmp.S) FIRES on this version too. It is not counted in any total above.
 
 ## 6. Limits
 

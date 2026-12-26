@@ -19,7 +19,7 @@ When a mistake is fixed in one open-source RISC-V processor design (a free, publ
 
 ## How to install
 
-You need Linux on an ordinary PC (x86-64), or Ubuntu inside Windows (WSL), with at least 8 GB of memory and 6 GB of free disk space. It was tested on Ubuntu 24.04 inside Windows.
+You need Linux on an ordinary PC (x86-64), or Ubuntu inside Windows (WSL), with at least 8 GB of memory and 8 GB of free disk space. It was tested on Ubuntu 24.04 inside Windows.
 
 **1. Install the tools.** The first line asks for your password. The second downloads the chip tools (OSS CAD Suite, about 690 MB) into your home folder.
 
@@ -34,7 +34,7 @@ If the chip tools are somewhere else, put `OSSCAD=/their/folder` in front of the
 
     bash run_all.sh
 
-This one command downloads the designs (about @DL@), builds 164 simulated chips, runs all tests and compares everything with dataset/. **The last line must say EVERYTHING MATCHES.** It took @TIME@ on a PC with 8 processor threads and 12 GB of memory for Linux. Your own tables are then in results/.
+This one command downloads the designs (about 300 MB), builds 164 simulated chips and 5 decoder blocks, runs all tests and compares everything with dataset/. **The last line must say EVERYTHING MATCHES.** It took 11 minutes (2 for the download, 9 for the rest) on a PC with 8 processor threads and 12 GB of memory for Linux. Your own tables are then in results/.
 
 - On a computer with less than 12 GB of memory, use `P=2 bash run_all.sh`. It builds two chips at a time instead of four.
 - To repeat one hand-picked pair: `bash hand-picked/run.sh P05`
