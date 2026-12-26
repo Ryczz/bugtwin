@@ -1,5 +1,7 @@
 # BugTwin: does a fixed mistake live on in other processors?
 
+By Laith Al-Heji
+
 When a mistake is fixed in one open-source RISC-V processor design (a free, public chip design), is the same mistake also present in others? This release holds the tests, the data and the results of a small student study of four designs: Ibex, CV32E40P, CVA6 and Hazard3.
 
 **In short:** 17 hand-picked pairs gave 5 clear twins (the same mistake in both designs), plus one whose rule is only in a newer standard. Six randomly drawn fixes, with 9 separate mistakes, gave none. The official RISC-V tests caught 6 of 15 mistakes and missed 9. All results and limits are in [RESULTS.md](RESULTS.md).
