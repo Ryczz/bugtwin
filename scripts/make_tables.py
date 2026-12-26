@@ -56,7 +56,7 @@ def when(l):
     return s.replace('fix 04','fix 4')
 def setting(b,c,l):
     g='4-byte grain' if b==2 and c=='h3' and re.match('[bao]2',l) else '8-byte grain'
-    return {'ibex':g,'cvp':'default (no memory protection, no user mode)','cva6':g+('; MMU off, write buffer 4' if l.endswith('y2025') else ''),'h3':g+('; separate instruction and data connectors' if l.endswith('_2p') else '; one shared connector')}[c]
+    return {'ibex':g,'cvp':'default (no memory protection, no user mode)','cva6':g,'h3':g+('; separate instruction and data connectors' if l.endswith('_2p') else '; one shared connector')}[c]
 for b,R in ((1,R1),(2,R2)):
     for r in R:
         m=T[r['test']]; c,l=r['core'],r['label'].replace('_2p',''); num=re.match(r'\d+',m[0])[0].zfill(2); listed=l[0]=='y' or l=='newest'

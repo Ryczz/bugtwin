@@ -1,4 +1,4 @@
-# This small patch changes a few lines of cva6 (https://github.com/openhwgroup/cva6), version c635cf580f10c787be4cdb0a813a51984d11d5b7.
+# This small patch changes a few lines of cva6 (https://github.com/openhwgroup/cva6), version aa4f5a548b33f7edff63483347fc8510aa9ad5fd.
 # It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
 # The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
 #
@@ -18,7 +18,7 @@
 
 --- a/core/store_buffer.sv
 +++ b/core/store_buffer.sv
-@@ -121,7 +121,7 @@
+@@ -118,7 +118,7 @@
        // reset all valid flags
        for (int unsigned i = 0; i < DEPTH_SPEC; i++) speculative_queue_n[i].valid = 1'b0;
  

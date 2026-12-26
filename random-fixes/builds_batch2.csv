@@ -12,7 +12,7 @@ newest,cvp,b353438ff469c030c89f6804f3b24a2852880e8b,,cv32e40p newest
 y2022,cva6,6deffb27d7f031341e33e84c422a19e39095aa6c,,cva6 end of 2022
 y2023,cva6,6e79e20cc64451c5414a742aa6d697ddcb465b56,,cva6 end of 2023
 y2024,cva6,4b9cbf922354956f6e888231dff29286aafefe43,,cva6 end of 2024
-y2025,cva6,c635cf580f10c787be4cdb0a813a51984d11d5b7,,cva6 end of 2025
+y2025,cva6,aa4f5a548b33f7edff63483347fc8510aa9ad5fd,,cva6 end of 2025
 newest,cva6,bc70d82da186048a64b95060fb22f388895a2909,,cva6 newest
 y2022,h3,7fbdb693287c422380baa6863a2ad8b4c0224d5d,,Hazard3 end of 2022
 y2023,h3,a693cdd632e29004e4a7bd93b1e37350f61241b3,,Hazard3 end of 2023
@@ -45,7 +45,7 @@ p28b,cva6,bc70d82da186048a64b95060fb22f388895a2909,s5b_p28b_cva6,"newest, mistak
 r22y2022,cva6,6deffb27d7f031341e33e84c422a19e39095aa6c,s5b_r22y2022_cva6,"y2022, only part 22 repaired"
 r22y2023,cva6,6e79e20cc64451c5414a742aa6d697ddcb465b56,s5b_r22y2023_cva6,"y2023, only part 22 repaired"
 r22y2024,cva6,4b9cbf922354956f6e888231dff29286aafefe43,s5b_r22y2024_cva6,"y2024, only part 22 repaired"
-r22y2025,cva6,c635cf580f10c787be4cdb0a813a51984d11d5b7,s5b_r22y2025_cva6,"y2025, only part 22 repaired"
+r22y2025,cva6,aa4f5a548b33f7edff63483347fc8510aa9ad5fd,s5b_r22y2025_cva6,"y2025, only part 22 repaired"
 o27a,h3,0efcf53fe55471f75c3635bf992e468d85b3d7cf^,s5b_o27a_h3,"just before fix 27, only part 27a repaired"
 o27b,h3,0efcf53fe55471f75c3635bf992e468d85b3d7cf^,s5b_o27b_h3,"just before fix 27, only part 27b repaired"
 o27c,h3,0efcf53fe55471f75c3635bf992e468d85b3d7cf^,s5b_o27c_h3,"just before fix 27, only part 27c repaired"

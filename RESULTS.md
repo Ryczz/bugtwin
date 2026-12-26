@@ -64,6 +64,7 @@ A fixed rule and a fixed random seed put 195 candidate fixes in random order. I 
 - In every "no twin" design, the same mistake was planted in the newest version, and the test caught it. So the test can see the mistake there.
 - **The stopping plan was changed.** The plan was to stop after ten fixes without a twin. It was shortened to two batches before any batch 2 result was seen: if batch 2 gave no new twin, the study would end.
 - **Fixes 27 and 28 lived for less than a day**, on 24 and 25 May 2022, while Hazard3's memory protection was still being written. They stay in because the draw rules do not exclude them.
+- **Correction, 26 December 2026.** Version 1.0 used CVA6 `c635cf580` of 24 June 2025 as "end of 2025". That was the last change of a quieter branch. Daily work was on another branch, whose last change by 22 December 2025 is `aa4f5a548` of 7 December. All tests were repeated on that version and every FIRES and QUIET stayed the same. It also needs no change to CVA6's address translation or write buffer, which the old choice did.
 
 **What this says about a rate.** I found no twin in 6 random fixes. That is too few to show that twins are rare: if as many as 39% of such fixes had a twin, a run of six without one would still happen about 5% of the time. The 9 mistakes and 27 comparisons are not independent of each other, so they do not make the sample larger.
 
@@ -132,7 +133,7 @@ That report tested two 64-bit set-ups. [cva6-debug-hang/](cva6-debug-hang/README
 - **Fix 16 was not new to me.** It had caused a false alarm while the hand-picked tests were made.
 - **Simulation only**, with one set of settings per design and a simple test bench instead of a full system. No mathematical proof was made. QUIET means the rule held in this test, not that the design has no other mistake.
 - **A few versions only.** Hand-picked targets were checked in one to four versions, random ones in five. Something could be broken in between.
-- **Some settings had to change.** CVA6 from the end of 2025 runs without address translation (MMU) and with a smaller write buffer. Hazard3 of May 2022 uses a 4-byte protection grain, the others 8 bytes in the random part.
+- **Different settings.** Hazard3 of May 2022 uses a 4-byte protection grain, the others 8 bytes in the random part.
 - **27b shows only with one of two wirings** of Hazard3: separate instruction and data connectors.
 - **Two mistakes hide each other.** In the Hazard3 version just before fix 28, repairing only 28b makes that test stop FIRING, but it ends with "could not tell" (CODE 6) and not QUIET, because 28a blocks one of its four roads.
 - **Some planted mistakes are equivalents.** Where a design has no matching line, a mistake with the same effect was written.

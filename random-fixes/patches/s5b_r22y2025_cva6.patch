@@ -1,4 +1,4 @@
-# This small patch changes a few lines of cva6 (https://github.com/openhwgroup/cva6), version c635cf580f10c787be4cdb0a813a51984d11d5b7.
+# This small patch changes a few lines of cva6 (https://github.com/openhwgroup/cva6), version aa4f5a548b33f7edff63483347fc8510aa9ad5fd.
 # It is used only to test the tests: it puts a known mistake in, takes one out, or adds a print line. It is not an official change of that project.
 # The lines below stay under the licence of the original file. The original notes follow (e-mail addresses left out).
 #
@@ -22,7 +22,7 @@
 
 --- a/core/decoder.sv
 +++ b/core/decoder.sv
-@@ -1625,6 +1625,7 @@
+@@ -1810,6 +1810,7 @@
          if (CVA6Cfg.RVH) instruction_o.ex.gva = v_i;
          else instruction_o.ex.gva = 1'b0;
        end
@@ -30,11 +30,11 @@
        // -----------------
        // Interrupt Control
        // -----------------
-@@ -1714,7 +1715,6 @@
+@@ -1899,7 +1900,6 @@
            instruction_o.ex.cause = interrupt_cause;
          end
        end
 -    end
  
      // a debug request has precendece over everything else
-     if (CVA6Cfg.DebugEn && debug_req_i && !debug_mode_i) begin
+     if ((CVA6Cfg.DebugEn && debug_req_i && !debug_mode_i) || (CVA6Cfg.SDTRIG && CVA6Cfg.Mcontrol6 && CVA6Cfg.DebugEn && !debug_mode_i && debug_from_trigger_i)) begin
