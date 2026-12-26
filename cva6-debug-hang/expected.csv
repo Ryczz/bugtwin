@@ -1,0 +1,6 @@
+test,published CVA6,with the trial change
+control_unlocked,PASSED,PASSED
+control_program_refused,PASSED,PASSED
+locked_debug_data,FAILED,PASSED
+locked_debug_area,TIMEOUT,PASSED
+locked_noexec_everywhere,TIMEOUT,PASSED

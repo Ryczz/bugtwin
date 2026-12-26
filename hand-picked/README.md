@@ -6,7 +6,7 @@ Repeat only this part, or one pair, after `bash scripts/get_designs.sh`:
     cd hand-picked && bash run.sh P05      # one pair only
 
 - checks.csv: every check, with the exact public version and the answer measured on 22 December 2026
-- pairs_info.csv: the rule of each pair, where it is written, and our judgement (twin, no twin and so on)
+- pairs_info.csv: the rule of each pair, where it is written, and my judgement (twin, no twin and so on)
 - tests/: one small program per rule. The same program runs on every processor
 - tb/: the simulated memory and clock around each processor
 - patches/: `plant_*` puts a known mistake into a clean copy, `only_*` adds a single rule, `revert_*` puts old lines back

@@ -13,7 +13,7 @@ This part is optional and separate, because it is large: about 1.5 GB of downloa
 | CVA6 | `bc70d82da186048a64b95060fb22f388895a2909`, 18 December 2026 |
 | Chip tools | OSS CAD Suite 2026-12-22 |
 
-Our own tests use the newest Hazard3 on its main branch, `8af9929` of March 2026. The official bench is only made for `ba0c83c`.
+My own tests use the newest Hazard3 on its main branch, `8af9929` of March 2026. The official bench is only made for `ba0c83c`.
 
 ## Steps
 
@@ -35,6 +35,6 @@ P12 and mistake 4 were answered by reading the official tests, so there is nothi
 
 - **caught** means that a test failed because of the mistake, and no longer failed in that way without it.
 - P03 was tested by putting the old lines back into the newest CVA6. On the real older version, 29 programs fail for other reasons and could hide it.
-- Our simple CVA6 memory does not support atomic instructions, so those tests fail in every version.
+- My simple CVA6 memory does not support atomic instructions, so those tests fail in every version.
 - Hazard3 of 2024 has no TOR address mode, so its tests open memory in the other official mode (NAPOT).
 - The program lists behind every number are in dataset/official_results/.

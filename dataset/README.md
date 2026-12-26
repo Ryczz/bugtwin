@@ -16,7 +16,7 @@ Columns of pairs.csv that need a word:
 - **source_before_fix, source_after_fix**: the test on the design where the mistake was fixed first. It must say FIRES, then QUIET
 - **target_results**: every version of the other design that was tested, with its result
 - **planted_copy**: the same mistake put into the newest version of the other design on purpose. FIRES means the test can see it there
-- **label**: for the random fixes this follows from the results by a fixed rule. For the hand-picked pairs it is our judgement, checked against the results
+- **label**: for the random fixes this follows from the results by a fixed rule. For the hand-picked pairs it is my judgement, checked against the results
 
 In runs.csv, `CODE 6`, `CODE 7` and `CODE 9` mean that a test's own control failed, so that run says nothing. This happens only in cross-checks and in one repair check, never in a line that decides a label.
 

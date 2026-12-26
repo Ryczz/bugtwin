@@ -1,0 +1,43 @@
+# This small patch changes two lines of CVA6 (https://github.com/openhwgroup/cva6), version bc70d82da186048a64b95060fb22f388895a2909.
+# It is a trial that shows the cause in simulation. It reads the debug flag through a path that exists only in this bench, so it is not a finished repair, and it is not an official change of that project.
+# The lines below stay under the licence of the original files. The original notes follow.
+#
+# core/pmp/src/pmp_data_if.sv:
+#   Copyright 2024 Robert Bosch GmbH
+#   SPDX-License-Identifier: SHL-0.51
+#   Original Author: Coralie Allioux - Robert Bosch France SAS
+#
+# core/pmp/src/pmp_fetch_check.sv:
+#   Copyright 2024 Robert Bosch GmbH
+#   Copyright 2026 Thales France
+#   SPDX-License-Identifier: SHL-0.51
+#   Copyright and related rights are licensed under the Solderpad Hardware License, Version 0.51
+#   (the "License"); you may not use this file except in compliance with the License.
+#   You may obtain a copy of the License at http://solderpad.org/licenses/SHL-0.51.
+#   Unless required by applicable law or agreed to in writing, software, hardware and materials
+#   distributed under this License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR
+#   CONDITIONS OF ANY KIND, either express or implied. See the License for the specific language
+#   governing permissions and limitations under the License.
+#   Contributors: Yannick Casamatta, Thales - Original Author; Olivier Betschi, Robert Bosch - Original code from pmp_data_if.sv
+
+--- a/core/pmp/src/pmp_data_if.sv
++++ b/core/pmp/src/pmp_data_if.sv
+@@ -73,7 +73,7 @@
+ 
+     // The PMP check of the final physical address applies only when the access has
+     // no exception yet: misaligned and address translation exceptions have a higher priority.
+-    if (lsu_valid_i && !data_allow_o && !lsu_exception_i.valid) begin
++    if (lsu_valid_i && !data_allow_o && !(tb.dut.i_cva6_top.gen_cva6.i_cva6.i_cva6_pipeline.csr_regfile_i.debug_mode && lsu_paddr_i >= CVA6Cfg.DmBaseAddress[CVA6Cfg.PLEN-1:0] && lsu_paddr_i < CVA6Cfg.DmBaseAddress[CVA6Cfg.PLEN-1:0] + CVA6Cfg.PLEN'('h1000)) && !lsu_exception_i.valid) begin
+       lsu_exception_o.valid = 1'b1;
+ 
+       if (CVA6Cfg.TvalEn) begin
+--- a/core/pmp/src/pmp_fetch_check.sv
++++ b/core/pmp/src/pmp_fetch_check.sv
+@@ -62,6 +62,6 @@
+       .allow_o      (pmp_allow)
+   );
+ 
+-  assign access_fault_o = check_i && !(match_any_execute_region && pmp_allow);
++  assign access_fault_o = check_i && !(match_any_execute_region && (pmp_allow || (tb.dut.i_cva6_top.gen_cva6.i_cva6.i_cva6_pipeline.csr_regfile_i.debug_mode && paddr_i >= CVA6Cfg.DmBaseAddress[CVA6Cfg.PLEN-1:0] && paddr_i < CVA6Cfg.DmBaseAddress[CVA6Cfg.PLEN-1:0] + CVA6Cfg.PLEN'('h1000))));
+ 
+ endmodule

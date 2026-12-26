@@ -1,0 +1,13 @@
+# Runs on every change: counts every published total from the tables, and checks that the scripts can be read
+name: check totals
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  totals:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_totals.py
+      - run: find . -name '*.sh' -print0 | xargs -0 -n1 bash -n
+      - run: find . -name '*.py' -print0 | xargs -0 python3 -m py_compile

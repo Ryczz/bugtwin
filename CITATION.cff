@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use these tests or data, please cite this repository."
+type: dataset
+title: "BugTwin: does a bug fixed in one open processor live on in others?"
+authors:
+  - family-names: "Al-Heji"
+    given-names: "Laith"
+version: "1.0"
+date-released: "2026-12-26"
+url: "https://github.com/Ryczz/bugtwin"
+license: Apache-2.0

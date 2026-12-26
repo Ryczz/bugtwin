@@ -17,7 +17,8 @@ who made them:
   HPDcache    https://github.com/openhwgroup/cv-hpdcache    Solderpad Hardware License 2.1 (used only as a part of CVA6)
 
 Small pieces of other projects that ARE included
-  - The files in hand-picked/patches, random-fixes/patches and official-tests/files/*.patch each contain a few lines of
+  - The files in hand-picked/patches, random-fixes/patches, official-tests/files/*.patch and
+    cva6-debug-hang/trial_change.patch each contain a few lines of
     Ibex, CV32E40P, CVA6 or Hazard3. Those lines keep the licence of the file they come from. The original copyright and
     licence notes stand at the top of every patch. Author names were kept; their e-mail addresses were left out.
   - official-tests/plant.py also contains a few short lines of Hazard3 (Apache License 2.0, Copyright Luke Wren).
